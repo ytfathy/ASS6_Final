@@ -80,13 +80,12 @@ main:focus{outline:0}
 .orbit i{position:absolute;width:18px;height:18px;border-radius:50%;top:-9px;left:50%;background:var(--orange);box-shadow:0 4px 0 rgba(0,0,0,.25)}
 .orbit.b i{background:var(--teal);top:auto;bottom:-9px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.doors{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-@media(max-width:1200px){.doors{grid-template-columns:repeat(2,1fr)}}
+.doors{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}.doors>.door{flex:1 1 190px;max-width:320px}
 .door{--c:var(--teal);--d:#0a7f73;position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--paper);border-radius:30px;padding:0 0 22px;
   box-shadow:0 12px 0 var(--d),0 30px 40px rgba(0,0,0,.35);transition:transform .2s cubic-bezier(.3,1.4,.5,1),box-shadow .2s;overflow:hidden;transform-style:preserve-3d}
 .door:hover{transform:translateY(-8px) rotate3d(1,-.6,0,5deg);box-shadow:0 20px 0 var(--d),0 40px 50px rgba(0,0,0,.4)}
 .door:active{transform:translateY(6px);box-shadow:0 4px 0 var(--d)}
-.door.r{--c:var(--royal);--d:#123a8f}.door.o{--c:var(--orange);--d:#c25e00}.door.p{--c:var(--purple);--d:#4b2aa3}
+.door.r{--c:var(--royal);--d:#123a8f}.door.y{--c:var(--gold);--d:#b8860b}.door.o{--c:var(--orange);--d:#c25e00}.door.p{--c:var(--purple);--d:#4b2aa3}
 .door .art{height:170px;background:var(--c);position:relative;display:grid;place-items:center;overflow:hidden}
 .door .art svg{width:150px;height:150px;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
 .door:hover .art svg{transform:scale(1.12) rotate(-4deg)}
@@ -99,7 +98,7 @@ main:focus{outline:0}
 .bar i{display:block;height:100%;border-radius:9px;background:var(--c,var(--teal));transition:width .6s cubic-bezier(.2,.9,.3,1)}
 .home-last{margin-top:30px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.07);border-radius:20px;padding:14px 18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .home-last span{color:#c9d6f5;margin-inline-end:auto}
-@media(max-width:900px){.doors{grid-template-columns:1fr}.door{flex-direction:row;flex-wrap:wrap;padding-bottom:16px}.door .art{width:120px;height:auto;min-height:120px;flex:none;border-radius:0}.door .art svg{width:86px;height:86px}.door .art::after{display:none}
+@media(max-width:900px){.doors>.door{flex-basis:100%;max-width:none}.door{flex-direction:row;flex-wrap:wrap;padding-bottom:16px}.door .art{width:120px;height:auto;min-height:120px;flex:none;border-radius:0}.door .art svg{width:86px;height:86px}.door .art::after{display:none}
  .door .txt{flex:1;min-width:0;padding-top:10px}.door .meter{flex-basis:100%;margin-top:12px}.hero{grid-template-columns:1fr}.hero-art{max-width:180px;order:-1}}
 
 /* ===== generic hub ===== */
@@ -583,3 +582,17 @@ main:focus{outline:0}
 .ig-pic{max-width:900px;margin:0 auto 18px;cursor:zoom-in;border-radius:22px;overflow:hidden;box-shadow:0 12px 0 rgba(0,0,0,.25)}
 .ig-pic img{display:block;width:100%;height:auto}
 @media print{#print .ig-pimg{display:block;width:100%;break-after:page}}
+
+/* ---------- مراجعة نوفمبر ---------- */
+.rvm{display:grid;gap:10px}
+.rvr{display:grid;grid-template-columns:minmax(90px,140px) 1fr;gap:10px;align-items:center;background:#fff;border:3px solid var(--line);border-radius:16px;padding:8px 12px}
+.rvr b{color:var(--navy)}
+.rvr select{font:inherit;color:var(--ink);background:#fbfaf6;border:2px solid var(--line);border-radius:12px;padding:8px 10px;width:100%;min-height:44px}
+.rvr.ok{border-color:var(--ok);background:#e3f8ee}.rvr.bad{border-color:var(--bad);background:#ffe9e6}
+.rvo{display:grid;gap:10px}.rvo .opt[disabled]{cursor:default}
+.rvx{margin:12px 0 0;background:#fff8e6;border-radius:14px;padding:10px 14px;line-height:1.8}
+@media(max-width:560px){.rvr{grid-template-columns:1fr}}
+
+/* phones: 7 menu icons + XP + sound must fit the top bar (placed last so it wins over the wider breakpoints above) */
+@media(max-width:480px){.top .wrap{gap:4px}.nav{gap:0}.nav a{padding:6px}.top .brand{display:none}.top .hud{margin-inline-end:auto}}
+@media(max-width:360px){.nav a{padding:5px}.nav a svg{width:17px;height:17px}.hud-snd{width:32px;height:32px}}

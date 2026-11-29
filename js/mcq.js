@@ -24,9 +24,20 @@ function hub(v){
    <button class="btn sm orange" data-rand="10">${ar(10)} أسئلة عشوائية</button><button class="btn sm orange" data-rand="20">${ar(20)} سؤالًا عشوائيًّا</button>
    <button class="btn sm" data-all>${icon('play')} البنك كاملًا (${ar(all.length)})</button>
    <button class="btn sm gold" data-wrong ${wr?'':'disabled'}>${icon('redo')} مراجعة أخطائي (${ar(wr)})</button></div>
+  <form class="paper exb" id="mx" style="margin:0 0 26px"><header><h1>امتحان من دروس أختارها</h1></header>
+   ${M.map(u=>`<fieldset class="exu"><legend><label><input type="checkbox" data-mu="${u.n}"> الوحدة ${ar(u.n)}: ${esc(u.title)}</label></legend>
+     ${u.groups.map(g=>`<label class="exc"><input type="checkbox" name="g" value="${g.id}" data-u="${u.n}"> ${esc(g.title)} <small style="color:var(--muted)">(${ar(g.q.length)})</small></label>`).join('')}</fieldset>`).join('')}
+   <div class="paper-foot" style="position:static"><label style="display:flex;align-items:center;gap:8px;font-weight:700">عدد الأسئلة <input type="number" name="n" min="1" max="${all.length}" value="20" inputmode="numeric" style="width:90px;font:inherit;padding:6px 10px;border:2px solid var(--line);border-radius:12px"></label><span class="cnt" id="mxc">اختر درسًا واحدًا على الأقل</span><button class="btn sm orange" type="submit">${icon('play')} ابدأ الامتحان</button></div></form>
   ${M.map(u=>`<section class="unit"><h2><span class="n">الوحدة ${ar(u.n)}</span>${esc(u.title)} <button class="btn sm ghost" data-unit="${u.n}">${icon('play')} تدريب على الوحدة كاملة</button></h2>
    <div class="grid" style="--c:var(--orange)">${u.groups.map(g=>{const s=gstat(g);return `<button class="tile" data-g="${g.id}"><span class="ic">${icon(g.lesson?'quiz':'star')}</span><h3>${esc(g.title)}</h3><small>${ar(g.q.length)} سؤالًا • ${esc(u.file)} ص ${ar(g.page)}</small><span class="row"><span class="bar" style="--c:var(--orange)"><i style="width:${App.pct(s.a,g.q.length)}%"></i></span><span class="pill ${s.a?'o':''}">${s.a?ar(s.c)+' صحيحة من '+ar(s.a):'لم يبدأ'}</span></span></button>`;}).join('')}</div></section>`).join('')}
   ${state.mcq.sessions.length?`<section class="unit"><h2>آخر محاولاتي</h2><div class="grid">${state.mcq.sessions.slice(-6).reverse().map(s=>`<div class="tile" style="min-height:0;--c:var(--orange)"><h3>${esc(s.label)}</h3><small>${esc(s.date)}</small><span class="row"><span class="pill o">${ar(s.score)} / ${ar(s.total)}</span><span class="pill">${ar(App.pct(s.score,s.total))}٪</span></span></div>`).join('')}</div></section>`:''}`;
+  /* «امتحان من دروس أختارها»: random questions only from the ticked lessons */
+  const mx=v.querySelector('#mx'),groups=M.flatMap(u=>u.groups),pick=()=>App.$$('input[name=g]:checked',mx).map(x=>groups.find(g=>g.id===x.value));
+  mx.onchange=e=>{const u=e.target.dataset.mu;if(u)App.$$(`input[data-u="${u}"]`,mx).forEach(x=>x.checked=e.target.checked);
+    const gs=pick(),n=gs.reduce((s,g)=>s+g.q.length,0);mx.elements.n.max=n||all.length;v.querySelector('#mxc').textContent=n?`${ar(gs.length)} درس • ${ar(n)} سؤالًا متاحًا`:'اختر درسًا واحدًا على الأقل';};
+  mx.onsubmit=e=>{e.preventDefault();const gs=pick();if(!gs.length)return App.toast('اختر درسًا واحدًا على الأقل.');
+    const ids=gs.flatMap(g=>g.q.map(q=>q.id)),n=Math.max(1,Math.min(+mx.elements.n.value||20,ids.length));
+    start(`امتحان مخصص (${ar(gs.length)} درس • ${ar(n)} سؤالًا)`,ids,{shuffle:true,limit:n});};
   v.onclick=e=>{const t=e.target;let b;
     if((b=t.closest('[data-sh]'))){state.prefs.shuffle=b.dataset.sh==='1';App.save();hub(v);}
     else if((b=t.closest('[data-g]'))){const g=M.flatMap(u=>u.groups).find(x=>x.id===b.dataset.g);start(g.title,g.q.map(q=>q.id),{shuffle:state.prefs.shuffle!==false,key:'g:'+g.id});}
