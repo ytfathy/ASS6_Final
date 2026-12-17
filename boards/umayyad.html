@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سبورة درس الدولة الأموية</title>
+<meta name="claude:search" content="سبورة بيضاء تفاعلية تشرح درس الدولة الأموية خطوة بخطوة: الكلمات تُكتب والرسومات تُرسم بالماركر أمام الطالب. تغطي معاوية بن أبي سفيان وعبد الملك بن مروان والوليد بن عبد الملك وعمر بن عبد العزيز، وتنتهي باختبار فهم قصير. Interactive whiteboard lesson on the Umayyad caliphate in Arabic.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-bhaijaan-2@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-bhaijaan-2@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/aref-ruqaa@5/700.css">
+<style>
+:root{color-scheme:light;--ink:#1d2430;--blue:#1f5fc4;--red:#d32f2f;--green:#1b8a3a;--board:#fbfbf7;--room:#2c3640;--frame:#b9c0c7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--room);color:var(--ink);font:500 17px/1.7 "Baloo Bhaijaan 2","Segoe UI",Tahoma,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:auto;padding:14px 14px 28px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;color:#eef2f5;margin-bottom:10px}
+header h1{font:700 clamp(30px,5vw,44px)/1.1 "Aref Ruqaa",serif;margin:0}
+header span{opacity:.75;font-size:15px}
+header .back{color:#ffd54a;font-weight:700;text-decoration:none;padding:8px 0}
+.say{display:flex;gap:12px;align-items:flex-start;background:#fff6cf;border-radius:14px;padding:10px 14px;margin-bottom:12px;box-shadow:0 2px 0 #d8c98a}
+.say b{flex:none;background:var(--ink);color:#fff;border-radius:10px;padding:2px 10px;font-size:14px;margin-top:3px}
+.say p{margin:0;font-size:16.5px}
+.board{position:relative;background-color:var(--board);background-image:linear-gradient(rgba(31,95,196,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(31,95,196,.07) 1px,transparent 1px);background-size:28px 28px;border:12px solid var(--frame);border-radius:12px;box-shadow:inset 0 0 30px rgba(0,0,0,.05),0 10px 30px rgba(0,0,0,.35);padding:18px 22px 22px;min-height:470px;cursor:pointer}
+.board.quiz{cursor:default}
+.tray{height:12px;margin:0 30px;background:#9aa3ad;border-radius:0 0 8px 8px;position:relative}
+.tray::before,.tray::after{content:"";position:absolute;top:-4px;height:8px;width:54px;border-radius:4px}
+.tray::before{right:40px;background:var(--blue)}.tray::after{right:104px;background:var(--red)}
+h2{font:700 clamp(28px,4.6vw,42px)/1.25 "Aref Ruqaa",serif;color:var(--blue);margin:0 0 10px}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:center}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.board{padding:14px;border-width:9px}}
+.txt p{margin:7px 0;font-size:clamp(17px,2.2vw,21px);line-height:1.6;width:fit-content;max-width:100%}
+.r{color:var(--red)}.b{color:var(--blue)}.g{color:var(--green)}
+u{text-decoration:underline wavy var(--red) 2px;text-underline-offset:6px}
+.w{clip-path:inset(0 0 0 100%)}
+.w.on{clip-path:inset(-4px -4px -8px -4px)}
+svg{width:100%;height:auto;max-height:360px;display:block}
+svg .d{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+svg .d.r{stroke:var(--red)}svg .d.k{stroke:var(--ink)}svg .d.g{stroke:var(--green)}
+svg .l{fill:var(--ink);text-anchor:middle;font-family:inherit;font-weight:700;opacity:0}
+svg .l.r{fill:var(--red)}svg .l.b{fill:var(--blue)}
+svg .l.on{opacity:1}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:14px}
+.bar>div{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:#eef1f4;color:var(--ink);cursor:pointer}
+button.main{background:#ffd54a}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
+button[aria-pressed=true]{background:var(--green);color:#fff}
+#dots{display:flex;flex-wrap:wrap;justify-content:center;gap:0}
+#dots button{width:30px;height:44px;min-height:0;padding:0;background:none;display:grid;place-items:center}
+#dots button::after{content:"";width:12px;height:12px;border-radius:50%;background:#6d7a86}
+#dots button.on::after{background:#ffd54a;transform:scale(1.3)}
+#dots button.q::after{border-radius:3px}
+.qq{font-size:clamp(19px,2.6vw,24px);margin:4px 0 14px}
+.opts{display:grid;gap:10px;max-width:640px}
+.opt{text-align:start;background:#fff;border:2px solid #c9d1d9;padding:10px 16px;font-size:18px}
+.opt:disabled{opacity:1}
+.opt.ok{background:#e2f5e7;border-color:var(--green);color:var(--green)}
+.opt.no{background:#fde5e5;border-color:var(--red);color:var(--red)}
+#fb{margin-top:14px;max-width:640px}
+#fb p{margin:0 0 10px;font-size:18px}
+#fb button{margin:0 0 8px 8px}
+.score{font:700 72px/1 "Aref Ruqaa",serif;color:var(--green);margin:10px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>الدولة الأموية</h1><span>سبورة الدرس · صفحة 64 - 68</span><a class="back" href="../#boards">رجوع للسبورة الذكية</a></header>
+  <div class="say"><b>الأستاذ</b><p id="say">...</p></div>
+  <div class="board" id="board" aria-live="polite"></div>
+  <div class="tray"></div>
+  <div class="bar">
+    <div><button id="prev">السابق</button><button id="next" class="main">التالي</button></div>
+    <div id="dots"></div>
+    <div><button id="redraw">ارسم تاني</button><button id="read" aria-pressed="false" hidden>اسمع الشرح</button></div>
+  </div>
+</div>
+<script>
+{
+const A=(x1,y1,x2,y2,c='')=>{const a=Math.atan2(y2-y1,x2-x1),h=13,s=.45,f=n=>n.toFixed(1);
+  return `<path class="d ${c}" d="M${x1} ${y1}L${x2} ${y2}"/><path class="d ${c}" d="M${f(x2-h*Math.cos(a-s))} ${f(y2-h*Math.sin(a-s))}L${x2} ${y2}L${f(x2-h*Math.cos(a+s))} ${f(y2-h*Math.sin(a+s))}"/>`};
+const T=(x,y,t,c='',s=18)=>`<text class="l ${c}" x="${x}" y="${y}" font-size="${s}">${t}</text>`;
+
+const rows=[['معاوية','(٤١ : ٦٠) هـ','ديوان الخاتم والبريد'],['عبد الملك','(٦٥ : ٨٦) هـ','تعريب الدواوين وسك العملة'],['الوليد','(٨٦ : ٩٦) هـ','أقصى اتساع للدولة'],['عمر','(٩٩ : ١٠١) هـ','خامس الخلفاء الراشدين']];
+
+const B=[
+{t:'عهد جديد للدولة الإسلامية',
+ say:'بعد ما انتهى عصر الخلفاء الراشدين، الدولة الإسلامية بدأت عهد جديد. الفتوحات الإسلامية اتسعت، ونظام الحكم والإدارة اتطور، والعمارة والعلوم ازدهرت في مجالات كتير. يلا نشوف مين عمل كل ده.',
+ x:['بعد انتهاء عصر <u>الخلفاء الراشدين</u> بدأت الدولة الإسلامية عهدًا جديدًا:','١- اتسعت فيه <span class="b">الفتوحات الإسلامية</span>','٢- تطور فيه <span class="b">نظام الحكم والإدارة</span>','٣- ازدهرت فيه <span class="b">العمارة والعلوم</span> في مختلف المجالات'],
+ s:'<rect class="d k" x="250" y="15" width="140" height="50" rx="10"/>'+T(320,46,'الخلفاء الراشدون','',16)+A(300,68,250,112,'r')
+  +'<rect class="d" x="110" y="112" width="180" height="50" rx="10"/>'+T(200,144,'الدولة الأموية','b',20)
+  +A(170,164,75,222)+A(200,164,200,222)+A(230,164,325,222)+T(70,248,'اتساع الفتوحات','',15)+T(200,248,'تطور الإدارة','',15)+T(330,248,'ازدهار العلوم','',15)+T(200,298,'(٤١ – ١٣٢) هـ','r',22)},
+
+{t:'عصر الدولة الأموية (٤١ – ١٣٢) هـ',
+ say:'الدولة الأموية قامت بعد انتهاء عصر الخلفاء الراشدين، وحكمت من سنة ٤١ لسنة ١٣٢ هجرية، يعني حكمها امتد حوالي ٩١ عامًا. أشهر خلفائها أربعة: معاوية، وعبد الملك، والوليد، وعمر بن عبد العزيز. ركّز معايا في الأسماء دي.',
+ x:['قامت بعد انتهاء عصر الخلفاء الراشدين','امتد حكمها حوالي <span class="r">٩١ عامًا</span>','من أشهر خلفائها:','<span class="b">١-</span> معاوية بن أبي سفيان (٤١ : ٦٠) هـ','<span class="b">٢-</span> عبد الملك بن مروان (٦٥ : ٨٦) هـ','<span class="b">٣-</span> الوليد بن عبد الملك (٨٦ : ٩٦) هـ','<span class="b">٤-</span> عمر بن عبد العزيز (٩٩ : ١٠١) هـ'],
+ s:A(385,160,15,160)+[[340,'معاوية',125],[250,'عبد الملك',205],[160,'الوليد',125],[70,'عمر',205]].map(([x,n,y],i)=>`<circle class="d r" cx="${x}" cy="160" r="14"/>`+T(x,166,'١٢٣٤'[i],'r',16)+T(x,y,n,'b',20)).join('')+T(200,60,'الدولة الأموية','r',26)+T(200,280,'حوالي ٩١ عامًا','',18)},
+
+{t:'١- معاوية بن أبي سفيان (٤١ : ٦٠) هـ',
+ say:'أول خلفاء الدولة الأموية ومؤسسها هو معاوية بن أبي سفيان. بيتنسب لبني أمية، وعشان كده اسمها الدولة الأموية. الدولة كانت في بلاد الشام، ومعاوية اتخذ من دمشق عاصمة للدولة الأموية.',
+ x:['أول خلفاء الدولة الأموية ومؤسسها','ينسب إلى <span class="r">بني أمية</span>','المكان / <span class="b">بلاد الشام</span>','اتخذ من <u>دمشق</u> عاصمة للدولة الأموية'],
+ s:'<path class="d k" d="M170 48 L178 18 L192 36 L200 12 L208 36 L222 18 L230 48 Z"/>'+'<path class="d" d="M120 80 C170 55 260 62 292 100 C322 140 302 200 252 220 C200 242 140 232 114 192 C94 156 92 110 120 80Z"/>'+T(205,130,'بلاد الشام','b',26)+'<circle class="d r" cx="200" cy="172" r="8"/>'+T(200,205,'دمشق (العاصمة)','r',17)+T(200,290,'مؤسس الدولة الأموية','',18)},
+
+{t:'معاوية: الأمن والدواوين',
+ say:'معاوية كان أهم حاجة عنده إن الدولة تبقى في أمان واستقرار، وكان بيراعي مصالح الشعب. أسس ديوان الخاتم. بم تفسر؟ لحماية رسائل الدولة من التزوير، الرسالة كانت بتتختم بالشمع. وأسس ديوان البريد عشان الرسايل توصل بين الخليفة والأقاليم بسهولة.',
+ x:['اهتم بتحقيق <u>الأمن واستقرار</u> الدولة الإسلامية','رعاية مصالح الشعب','أسس <span class="b">ديوان الخاتم</span> ← بم تفسر؟ <span class="r">لحماية رسائل الدولة من التزوير (ختمها بالشمع)</span>','أسس <span class="b">ديوان البريد</span> ← <span class="r">لنقل الرسائل وتسهيل التواصل بين الخليفة والأقاليم الإسلامية</span>'],
+ s:'<rect class="d" x="20" y="70" width="150" height="95" rx="5"/><path class="d" d="M20 70 L95 128 L170 70"/><circle class="d r" cx="95" cy="132" r="17"/>'+T(95,138,'ختم','r',14)+T(95,200,'ديوان الخاتم','b',20)+T(95,225,'بالشمع','r',16)
+  +'<circle class="d" cx="305" cy="165" r="32"/>'+A(282,142,250,90)+A(328,142,360,90)+A(305,197,305,240)
+  +'<circle class="d k" cx="240" cy="70" r="20"/><circle class="d k" cx="370" cy="70" r="20"/><circle class="d k" cx="305" cy="262" r="20"/>'
+  +T(305,171,'الخليفة','',15)+T(240,75,'إقليم','',12)+T(370,75,'إقليم','',12)+T(305,267,'إقليم','',12)+T(305,30,'ديوان البريد','b',20)},
+
+{t:'معاوية: العمران والبحرية',
+ say:'كمان معاوية أنشأ مدينة القيروان في تونس. بم تفسر؟ لنشر الإسلام في شمال أفريقيا. واهتم ببناء البحرية الإسلامية، فعمل مصانع لبناء السفن وطوّر الموانئ. وفي عهده الدولة امتدت من المحيط الأطلنطي غرباً لحد المحيط الهندي شرقاً.',
+ x:['أنشأ مدينة <u>القيروان</u> بتونس ← بم تفسر؟ <span class="r">لنشر الإسلام في شمال أفريقيا</span>','اهتم ببناء <span class="b">البحرية الإسلامية</span> ← <span class="r">أنشأ مصانع بناء السفن / تطوير الموانئ</span>','اهتم بتوسيع الدولة الإسلامية ← <span class="r">امتدت من المحيط الأطلنطي غربًا للمحيط الهندي شرقًا</span>'],
+ s:'<path class="d k" d="M110 125 H290 L262 168 H138 Z"/><path class="d k" d="M200 125 V35"/><path class="d" d="M206 40 L268 115 H206 Z"/><path class="d" d="M50 188 q20 -12 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>'+T(200,215,'مصانع بناء السفن','b',17)
+  +'<circle class="d r" cx="200" cy="262" r="6"/>'+A(194,262,30,262,'r')+A(206,262,370,262,'r')+T(70,295,'المحيط الأطلنطي','',14)+T(70,250,'غربًا','r',15)+T(330,295,'المحيط الهندي','',14)+T(330,250,'شرقًا','r',15)},
+
+{t:'٢- عبد الملك بن مروان (٦٥ : ٨٦) هـ',
+ say:'تاني خليفة: عبد الملك بن مروان. قبل عهده كان فيه فوضى وصراعات وانتشرت حالة من الضعف، فقام بتوحيد الدولة، وفي عهده استقرت الدولة الإسلامية. عرّب الدواوين، يعني اللغة العربية بقت اللغة الرسمية. وسكّ أول عملة إسلامية، يعني صنع النقود، وأنشأ أول دار لسك الدراهم والدنانير باللغة العربية.',
+ x:['في عهده <u>استقرت الدولة الإسلامية</u> بعد فترة من الفوضى والصراعات','<span class="b">توحيد الدولة:</span> انتشرت حالة من الضعف فقام بتوحيد الدولة الإسلامية','<span class="b">تعريب الدواوين:</span> <span class="r">أصبحت اللغة العربية لغة رسمية</span>','<span class="b">سك العملة (صنع النقود):</span> سك أول عملة إسلامية، وأنشأ أول دار لسك الدراهم والدنانير باللغة العربية'],
+ s:'<circle class="d r" cx="105" cy="120" r="72"/><circle class="d r" cx="105" cy="120" r="56"/>'+T(105,118,'درهم','r',24)+T(105,145,'بالعربية','',14)+T(105,230,'سك العملة','b',20)
+  +'<rect class="d k" x="240" y="45" width="130" height="165" rx="4"/><path class="d" d="M260 130 H350 M260 155 H350 M260 180 H330"/>'+T(305,100,'العربية','r',24)+T(305,240,'تعريب الدواوين','b',20)},
+
+{t:'عبد الملك: المصحف وقبة الصخرة',
+ say:'ومن أهم أعمال عبد الملك إنه أمر بنقط المصحف. بم تفسر؟ لتسهيل قراءة القرآن الكريم. وشيّد مسجد قبة الصخرة في فلسطين، وواصل الفتوحات في شمال أفريقيا وآسيا.',
+ x:['أمر <u>بنقط المصحف</u> ← بم تفسر؟ <span class="r">لتسهيل قراءة القرآن الكريم</span>','شيد <span class="b">مسجد قبة الصخرة</span> في فلسطين','<span class="b">الفتوحات:</span> واصل الفتوحات في شمال أفريقيا وآسيا'],
+ s:'<path class="d k" d="M15 85 Q62 68 110 85 V195 Q62 178 15 195 Z"/><path class="d k" d="M110 85 Q158 68 205 85 V195 Q158 178 110 195 Z"/><path class="d" d="M30 115 H95 M30 140 H95 M30 165 H95 M125 115 H190 M125 140 H190 M125 165 H190"/>'
+  +[[50,125],[80,105],[60,150],[150,125],[175,150],[140,175]].map(([x,y])=>`<circle class="d r" cx="${x}" cy="${y}" r="3"/>`).join('')+T(110,232,'نقط المصحف','b',20)
+  +'<path class="d k" d="M222 250 H395"/><path class="d" d="M235 250 V190 H375 V250"/><path class="d" d="M258 190 V165 H352 V190"/><path class="d r" d="M265 165 C265 98 345 98 345 165"/><path class="d r" d="M305 103 V80"/>'+T(305,280,'قبة الصخرة','b',20)+T(305,305,'فلسطين','',15)},
+
+{t:'٣- الوليد بن عبد الملك (٨٦ : ٩٦) هـ',
+ say:'تالت خليفة: الوليد بن عبد الملك. عهده تميز بالرخاء الاقتصادي وانتشار الأمن والاستقرار، وعصره اتقال عليه العصر الذهبي. ليه؟ لأن عصره تميّز بالتقدم في كل المجالات. مهّد الطرق اللي بتودي للحجاز عشان يسهّل سفر الحجاج، وحفر الآبار، وأعاد بناء المسجد النبوي ووسّع الحرم المكي.',
+ x:['تميز عهده <u>بالرخاء الاقتصادي وانتشار الأمن والاستقرار</u>','بم تفسر: يطلق على عصره العصر الذهبي؟ <span class="r">لأن عصره تميز بالتقدم في كل المجالات</span>','مهد الطرق التي تؤدي إلى الحجاز لتسهيل سفر الحجاج إلى بيت الله الحرام','حفر الآبار وبناء المستشفيات','أعاد بناء <span class="b">المسجد النبوي</span> ووسع <span class="b">الحرم المكي</span>'],
+ s:'<rect class="d k" x="70" y="45" width="62" height="62"/><path class="d r" d="M70 63 H132"/>'+T(101,135,'بيت الله الحرام','b',15)
+  +'<path class="d" d="M380 300 C300 265 335 205 262 192 C195 180 205 98 140 85"/><path class="d" d="M355 300 C285 270 312 222 248 212 C175 200 190 118 140 102"/>'+T(250,265,'مهد الطرق','r',18)
+  +'<ellipse class="d" cx="80" cy="222" rx="38" ry="11"/><path class="d" d="M42 222 V272 Q80 290 118 272 V222"/><path class="d k" d="M52 222 V178 M108 222 V178 M42 178 H118"/>'+T(80,308,'حفر الآبار','b',17)},
+
+{t:'الوليد: المسجد الأموي وأقصى اتساع',
+ say:'ومن أشهر أعمال الوليد إنه شيّد المسجد الأموي في دمشق، واتسمّى كده نسبة للدولة الأموية. وأسس مستشفى الجذام في دمشق، وخصص رواتب للفقهاء والضعفاء والفقراء. وواصل الفتوحات شرقاً لبلاد السند وغرباً لبلاد الأندلس. والنتيجة؟ الدولة الأموية في عهده بلغت أقصى اتساعها.',
+ x:['شيد <u>المسجد الأموي</u> في <span class="b">دمشق</span> ← سمي <span class="r">نسبة إلى الدولة الأموية</span>','بنى مستشفيات ← <span class="r">أسس مستشفى الجذام في دمشق</span>','خصص رواتب للفقهاء والضعفاء والفقراء تمنعهم من سؤال الناس','واصل الفتوحات شرقًا إلى <span class="b">بلاد السند</span> وغربًا إلى <span class="b">بلاد الأندلس</span>','ما النتائج المترتبة على ذلك؟ <span class="r">بلغت الدولة الأموية في عهده أقصى اتساعها</span>'],
+ s:'<circle class="d r" cx="200" cy="30" r="5"/>'+A(194,30,35,30,'r')+A(206,30,365,30,'r')+T(60,62,'الأندلس غربًا','',15)+T(345,62,'السند شرقًا','',15)
+  +'<path class="d k" d="M120 275 H380"/><rect class="d" x="140" y="185" width="160" height="90"/><path class="d" d="M170 185 C170 118 270 118 270 185"/><path class="d" d="M205 275 V240 Q220 220 235 240 V275"/><path class="d" d="M325 275 V118 H350 V275"/><path class="d r" d="M322 118 L337 88 L353 118"/>'
+  +T(220,108,'دمشق','r',16)+T(220,305,'المسجد الأموي','b',20)},
+
+{t:'٤- عمر بن عبد العزيز (٩٩ : ١٠١) هـ',
+ say:'رابع خليفة: عمر بن عبد العزيز. أطلق عليه خامس الخلفاء الراشدين. بم تفسر؟ لما عُرف عنه من عدل وزهد وحرص على مصلحة الأمة. اهتم بالعلم والعلماء وشيّد المدارس، واختار القضاة والولاة والموظفين من اللي عُرفوا بحسن السيرة والعدل، ونشر الإسلام في البلاد المفتوحة بالقدوة والموعظة الحسنة.',
+ x:['أطلق عليه <u>خامس الخلفاء الراشدين</u>','بم تفسر؟ <span class="r">لما عُرف عنه من عدل وزهد وحرص على مصلحة الأمة</span>','اهتم <span class="b">بالعلم والعلماء</span> وشيد المدارس','اختار القضاة والولاة والموظفين ممن عُرفوا <span class="r">بحسن السيرة والعدل</span>','نشر الإسلام في البلاد المفتوحة <span class="b">بالقدوة والموعظة الحسنة</span>'],
+ s:T(200,22,'العدل','r',18)+'<path class="d k" d="M200 32 V150 M160 150 H240 M110 55 H290"/><path class="d" d="M120 55 L95 110 M120 55 L145 110 M280 55 L255 110 M280 55 L305 110"/><path class="d r" d="M88 110 Q120 138 152 110 Z"/><path class="d r" d="M248 110 Q280 138 312 110 Z"/>'
+  +'<path class="d" d="M110 205 L200 170 L290 205"/><rect class="d" x="120" y="205" width="160" height="80"/><path class="d k" d="M185 285 V250 H215 V285"/><rect class="d k" x="140" y="225" width="26" height="20"/><rect class="d k" x="234" y="225" width="26" height="20"/>'+T(200,312,'المدارس','b',18)},
+
+{t:'عمر: الولاة والخزينة والمعارضين',
+ say:'كمان عمر اعتبره المؤرخين امتداد لعصر الخلفاء الراشدين. كان بيختار الولاة بفحص دقيق ويعرف أخلاقهم، ويراقبهم، ويديهم رواتب كويسة عشان يهتموا بشئون الشعب. سياسته خلّت الثروة تتدفق على خزينة الدولة، فقدر يوفّر الرواتب ويرعى الفقراء. وحتى مع المعارضين، كان بيحل الخلاف بالإقناع والحجة.',
+ x:['اعتبره المؤرخون <u>امتدادًا لعصر الخلفاء الراشدين</u>','<span class="b">اختيار الولاة:</span> فحص دقيق ومعرفة أخلاقهم – مراقبتهم – أعطاهم رواتب جيدة لضمان اهتمامهم بشئون الشعب','<span class="b">سياسته:</span> أثرت على خزينة الدولة ← تدفق الثروة ← <span class="r">توفير الرواتب – رعاية المحتاجين والفقراء</span>','<span class="b">تعامله مع المعارضين:</span> حرص على إزالة الخلاف <span class="r">بالإقناع والحجة</span>'],
+ s:T(200,28,'خزينة الدولة','b',18)+'<rect class="d k" x="150" y="40" width="100" height="62" rx="6"/><path class="d k" d="M150 62 H250"/><circle class="d r" cx="200" cy="80" r="7"/>'
+  +A(200,104,200,140,'r')+T(285,128,'تدفق الثروة','r',15)+A(200,145,115,190)+A(200,145,285,190)+T(105,215,'توفير الرواتب','',16)+T(295,215,'رعاية الفقراء','',16)
+  +'<rect class="d" x="35" y="240" width="135" height="46" rx="14"/><path class="d" d="M70 286 L58 312 L92 286"/><rect class="d" x="230" y="240" width="135" height="46" rx="14"/><path class="d" d="M330 286 L342 312 L308 286"/>'+T(102,270,'الإقناع','r',18)+T(297,270,'الحجة','r',18)},
+
+{t:'٥- ضعف وسقوط الدولة الأموية',
+ say:'طيب، الدولة القوية دي ضعفت وسقطت ليه؟ تعددت الأسباب: أولاً بعد عمر بن عبد العزيز تولى خلفاء ضعاف، وكانوا سبب في سقوط الدولة. ثانياً كترت الصراعات بين القبائل العربية بسبب التنافس على السلطة. وثالثاً ظهرت الدعوة العباسية على يد أبي مسلم الخراساني. ولاحظ: إقليم خراسان اللي انطلقت منه الدعوة العباسية بيقع النهارده بين إيران وأفغانستان وتركمانستان وأوزبكستان.',
+ x:['<span class="r">تعددت أسباب ضعف وسقوط الدولة الأموية ومنها:</span>','١- تولى بعد عمر بن عبد العزيز <span class="b">خلفاء ضعاف</span> كانوا سببًا في سقوط الدولة','٢- كثرة <span class="b">الصراعات بين القبائل العربية</span> بسبب التنافس على السلطة','٣- ظهور <span class="b">الدعوة العباسية</span> على يد <u>أبي مسلم الخراساني</u>','لاحظ: إقليم خراسان الذي انطلقت منه الدعوة العباسية يقع اليوم بين: <span class="b">إيران، وأفغانستان، وتركمانستان، وأوزبكستان</span>'],
+ s:'<circle class="d r" cx="200" cy="160" r="48"/>'+T(200,167,'خراسان','r',22)
+  +'<path class="d k" d="M168 124 L130 74 M232 124 L270 74 M152 160 H107 M248 160 H293"/>'
+  +'<rect class="d" x="45" y="30" width="130" height="42" rx="8"/><rect class="d" x="225" y="30" width="130" height="42" rx="8"/><rect class="d" x="5" y="139" width="100" height="42" rx="8"/><rect class="d" x="295" y="139" width="100" height="42" rx="8"/>'
+  +T(110,57,'تركمانستان','',15)+T(290,57,'أوزبكستان','',15)+T(55,166,'إيران','',15)+T(345,166,'أفغانستان','',15)
+  +T(200,250,'منه انطلقت الدعوة العباسية','b',17)+T(200,285,'على يد أبي مسلم الخراساني','r',17)},
+
+{t:'تأثير الدولة الأموية على الحضارة الإسلامية',
+ say:'خلّينا نلم الدرس كله. الأمويين اهتموا بتنظيم شئون الدولة، واهتموا بالعلوم والعمارة، وكمّلوا الفتوحات الإسلامية. وبص على الجدول ده: كل خليفة، وسنين حكمه، وأهم حاجة اتعرف بيها. يلا بينا على الأسئلة!',
+ x:['اهتم الأمويون <span class="b">بتنظيم شئون الدولة</span>','اهتموا <span class="b">بالعلوم والعمارة</span>','<span class="b">استكمال الفتوحات الإسلامية</span>','<span class="r">ملخص: كل خليفة وأهم ما عُرف به ←</span>'],
+ s:rows.map(([a,y0,b],i)=>{const y=18+i*76;return `<rect class="d" x="262" y="${y}" width="128" height="56" rx="10"/>`+A(258,y+28,212,y+28,'r')+`<rect class="d k" x="10" y="${y}" width="198" height="56" rx="10"/>`+T(326,y+25,a,'b',18)+T(326,y+46,y0,'',12)+T(109,y+34,b,'',14.5)}).join('')}
+];
+
+const Q=[
+ {q:'معاوية أسس ديوان الخاتم. بم تفسر؟',o:['لنقل الرسائل بين الخليفة والأقاليم','لحماية رسائل الدولة من التزوير (ختمها بالشمع)','لسك الدراهم والدنانير'],a:1,
+  why:'نقل الرسائل ده شغل ديوان البريد، وسك العملة عمله عبد الملك. ديوان الخاتم كان لحماية رسائل الدولة من التزوير بختمها بالشمع.',b:3},
+ {q:'معاوية أسس ديوان البريد. ليه؟',o:['لختم الرسائل بالشمع ومنع التزوير','لنقل الرسائل وتسهيل التواصل بين الخليفة والأقاليم الإسلامية','لبناء السفن وتطوير الموانئ'],a:1,
+  why:'ختم الرسائل بالشمع ده ديوان الخاتم، والسفن كانت من اهتمامه بالبحرية. ديوان البريد كان لنقل الرسائل وتسهيل التواصل بين الخليفة والأقاليم الإسلامية.',b:3},
+ {q:'في عهد عبد الملك بن مروان أصبحت اللغة العربية لغة رسمية. الإنجاز ده اسمه إيه؟',o:['تعريب الدواوين','توحيد الدولة','ديوان البريد'],a:0,
+  why:'لما الدواوين بقت بالعربي وأصبحت العربية لغة رسمية، ده اسمه تعريب الدواوين.',b:5},
+ {q:'بم تفسر: أمر عبد الملك بن مروان بنقط المصحف؟',o:['لنشر الإسلام في شمال أفريقيا','لحماية رسائل الدولة من التزوير','لتسهيل قراءة القرآن الكريم'],a:2,
+  why:'نشر الإسلام في شمال أفريقيا ده سبب إنشاء القيروان، وحماية الرسائل ده ديوان الخاتم. نقط المصحف كان لتسهيل قراءة القرآن الكريم.',b:6},
+ {q:'صح ولا غلط: عصر الوليد بن عبد الملك اتسمى العصر الذهبي عشان هو اللي بنى قبة الصخرة.',o:['صح','غلط'],a:1,
+  why:'قبة الصخرة شيدها عبد الملك بن مروان. عصر الوليد اتسمى العصر الذهبي لأن عصره تميز بالتقدم في كل المجالات.',b:7},
+ {q:'عمر بن عبد العزيز كان عنده معارضين. كان بيتعامل معاهم إزاي؟',o:['حرص على إزالة الخلاف بالإقناع والحجة','عزلهم وقطع رواتبهم','تجاهلهم وما اهتمش بيهم'],a:0,
+  why:'عمر بن عبد العزيز أطلق عليه خامس الخلفاء الراشدين، وكان بيحل الخلاف مع المعارضين بالإقناع والحجة.',b:10},
+ {q:'إيه من دول مش من أسباب ضعف وسقوط الدولة الأموية؟',o:['تولي خلفاء ضعاف بعد عمر بن عبد العزيز','كثرة الصراعات بين القبائل العربية على السلطة','تعريب الدواوين وسك العملة','ظهور الدعوة العباسية على يد أبي مسلم الخراساني'],a:2,
+  why:'تعريب الدواوين وسك العملة من إنجازات عبد الملك بن مروان اللي قوّت الدولة، مش من أسباب سقوطها.',b:11}
+];
+
+const $=s=>document.querySelector(s),board=$('#board'),say=$('#say'),dots=$('#dots'),N=B.length+1;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,qi=0,score=0,answered=false,timers=[],readOn=false,voice=null;
+
+dots.innerHTML=Array.from({length:N},(_,i)=>`<button data-i="${i}" class="${i==B.length?'q':''}" aria-label="${i<B.length?'السبورة '+(i+1):'الأسئلة'}"></button>`).join('');
+
+function speak(t){if(!voice)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.95;speechSynthesis.speak(u)}
+
+function finish(){timers.forEach(clearTimeout);timers=[];board.querySelectorAll('.w,.d,.l').forEach(e=>{e.style.transition='none';e.classList.add('on');if(e.classList.contains('d'))e.style.strokeDashoffset=0})}
+
+function animate(){
+  const els=[...board.querySelectorAll('.w,.d,.l')];
+  if(still)return finish();
+  let t=250;
+  for(const e of els){
+    let dur,prop;
+    if(e.classList.contains('d')){const n=e.getTotalLength();e.style.strokeDasharray=n+' '+n;e.style.strokeDashoffset=n;dur=Math.min(1100,250+n*2);prop='stroke-dashoffset';}
+    else if(e.classList.contains('w')){dur=Math.min(2300,250+e.textContent.length*32);prop='clip-path';}
+    else{dur=350;prop='opacity';}
+    timers.push(setTimeout(()=>{e.style.transition=`${prop} ${dur}ms ease-in-out`;e.classList.add('on');if(prop=='stroke-dashoffset')e.style.strokeDashoffset=0},t));
+    t+=prop=='opacity'?200:dur+120;
+  }
+}
+
+function quiz(){
+  board.classList.add('quiz');
+  if(qi>=Q.length){
+    say.textContent='خلصنا الأسئلة! شوف نتيجتك.';
+    const line=score==Q.length?'ممتاز! إنت فاهم الدولة الأموية كويس جداً.':score>=Q.length-2?'شاطر! راجع السبورة اللي غلطت فيها وهتبقى تمام.':'ولا يهمك، ارجع للسبورات تاني وجرّب كمان مرة. إنت قدها!';
+    board.innerHTML=`<h2>نتيجتك</h2><p class="score">${score} / ${Q.length}</p><p class="qq">${line}</p><button class="main" data-re>جرّب الأسئلة تاني</button>`;
+    return;
+  }
+  say.textContent='وقت الأسئلة! اختار الإجابة الصح، ولو غلطت هقولك السبب وأرجّعك للسبورة.';
+  const q=Q[qi];
+  board.innerHTML=`<h2>سؤال ${qi+1} من ${Q.length}</h2><p class="qq">${q.q}</p><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-o="${i}">${o}</button>`).join('')}</div><div id="fb" aria-live="polite"></div>`;
+}
+
+function render(){
+  timers.forEach(clearTimeout);timers=[];
+  if(voice)speechSynthesis.cancel();
+  board.classList.remove('quiz');
+  if(cur<B.length){
+    const b=B[cur];
+    say.textContent=b.say;
+    board.innerHTML=`<h2 class="w">${b.t}</h2><div class="cols"><div class="txt">${b.x.map(l=>`<p class="w">${l}</p>`).join('')}</div><svg viewBox="0 0 400 320" role="img" aria-label="${b.t}">${b.s}</svg></div>`;
+    animate();
+  }else quiz();
+  dots.querySelectorAll('button').forEach((d,i)=>{d.classList.toggle('on',i==cur);d.setAttribute('aria-current',i==cur?'step':'false')});
+  $('#prev').disabled=cur==0;
+  $('#next').disabled=cur==B.length;
+  $('#next').textContent=cur==B.length-1?'الأسئلة':'التالي';
+  $('#redraw').disabled=cur==B.length;
+  if(readOn)speak(say.textContent);
+}
+const go=i=>{cur=Math.max(0,Math.min(N-1,i));render();scrollTo({top:0,behavior:still?'auto':'smooth'})};
+
+$('#prev').onclick=()=>go(cur-1);
+$('#next').onclick=()=>go(cur+1);
+$('#redraw').onclick=()=>render();
+dots.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key=='ArrowLeft')go(cur+1);if(e.key=='ArrowRight')go(cur-1)});
+
+board.onclick=e=>{
+  if(cur<B.length)return finish();
+  const o=e.target.closest('[data-o]'),q=Q[qi];
+  if(o&&!answered){
+    answered=true;const ok=+o.dataset.o==q.a;if(ok)score++;
+    board.querySelectorAll('.opt').forEach((x,i)=>{x.disabled=true;if(i==q.a)x.classList.add('ok');else if(x==o)x.classList.add('no')});
+    $('#fb').innerHTML=(ok?'<p class="g">برافو! إجابة صح.</p>':`<p class="r">${q.why}</p><button data-back="${q.b}">ارجع للسبورة ${q.b+1}</button>`)
+      +`<button class="main" data-nx>${qi<Q.length-1?'السؤال اللي بعده':'شوف النتيجة'}</button>`;
+    return;
+  }
+  if(e.target.closest('[data-nx]')){qi++;answered=false;render()}
+  const bk=e.target.closest('[data-back]');if(bk){qi++;answered=false;go(+bk.dataset.back)}
+  if(e.target.closest('[data-re]')){qi=0;score=0;answered=false;render()}
+};
+
+if('speechSynthesis' in window){
+  const pick=()=>{const v=speechSynthesis.getVoices();voice=v.find(x=>/^ar[-_]EG/i.test(x.lang))||v.find(x=>/^ar/i.test(x.lang))||null;$('#read').hidden=!voice};
+  pick();speechSynthesis.addEventListener('voiceschanged',pick);
+}
+$('#read').onclick=()=>{readOn=!readOn;$('#read').setAttribute('aria-pressed',readOn);readOn?speak(say.textContent):speechSynthesis.cancel()};
+
+const h=window.claude?.hot;
+h?.snapshot?.(()=>({cur,qi,score}));
+const start=d=>{cur=d?.cur|0;qi=d?.qi|0;score=d?.score|0;render()};
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>

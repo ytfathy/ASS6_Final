@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سبورة درس الدولة العباسية</title>
+<meta name="claude:search" content="سبورة بيضاء تفاعلية تشرح درس الدولة العباسية خطوة بخطوة: الكلمات تُكتب والرسومات تُرسم بالماركر أمام الطالب. تغطي قيام الدولة بعد معركة الزاب، والعصرين العباسيين، وأبا العباس والمنصور وهارون الرشيد والمأمون والمعتصم، وأسباب السقوط، وتنتهي باختبار فهم قصير. Interactive whiteboard lesson on the Abbasid caliphate in Arabic.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-bhaijaan-2@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-bhaijaan-2@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/aref-ruqaa@5/700.css">
+<style>
+:root{color-scheme:light;--ink:#1d2430;--blue:#1f5fc4;--red:#d32f2f;--green:#1b8a3a;--board:#fbfbf7;--room:#2c3640;--frame:#b9c0c7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--room);color:var(--ink);font:500 17px/1.7 "Baloo Bhaijaan 2","Segoe UI",Tahoma,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:auto;padding:14px 14px 28px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;color:#eef2f5;margin-bottom:10px}
+header h1{font:700 clamp(30px,5vw,44px)/1.1 "Aref Ruqaa",serif;margin:0}
+header span{opacity:.75;font-size:15px}
+header .back{color:#ffd54a;font-weight:700;text-decoration:none;padding:8px 0}
+.say{display:flex;gap:12px;align-items:flex-start;background:#fff6cf;border-radius:14px;padding:10px 14px;margin-bottom:12px;box-shadow:0 2px 0 #d8c98a}
+.say b{flex:none;background:var(--ink);color:#fff;border-radius:10px;padding:2px 10px;font-size:14px;margin-top:3px}
+.say p{margin:0;font-size:16.5px}
+.board{position:relative;background-color:var(--board);background-image:linear-gradient(rgba(31,95,196,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(31,95,196,.07) 1px,transparent 1px);background-size:28px 28px;border:12px solid var(--frame);border-radius:12px;box-shadow:inset 0 0 30px rgba(0,0,0,.05),0 10px 30px rgba(0,0,0,.35);padding:18px 22px 22px;min-height:470px;cursor:pointer}
+.board.quiz{cursor:default}
+.tray{height:12px;margin:0 30px;background:#9aa3ad;border-radius:0 0 8px 8px;position:relative}
+.tray::before,.tray::after{content:"";position:absolute;top:-4px;height:8px;width:54px;border-radius:4px}
+.tray::before{right:40px;background:var(--blue)}.tray::after{right:104px;background:var(--red)}
+h2{font:700 clamp(28px,4.6vw,42px)/1.25 "Aref Ruqaa",serif;color:var(--blue);margin:0 0 10px}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:center}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.board{padding:14px;border-width:9px}}
+.txt p{margin:7px 0;font-size:clamp(17px,2.2vw,21px);line-height:1.6;width:fit-content;max-width:100%}
+.r{color:var(--red)}.b{color:var(--blue)}.g{color:var(--green)}
+u{text-decoration:underline wavy var(--red) 2px;text-underline-offset:6px}
+.w{clip-path:inset(0 0 0 100%)}
+.w.on{clip-path:inset(-4px -4px -8px -4px)}
+svg{width:100%;height:auto;max-height:360px;display:block}
+svg .d{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+svg .d.r{stroke:var(--red)}svg .d.k{stroke:var(--ink)}svg .d.g{stroke:var(--green)}
+svg .l{fill:var(--ink);text-anchor:middle;font-family:inherit;font-weight:700;opacity:0}
+svg .l.r{fill:var(--red)}svg .l.g{fill:var(--green)}svg .l.b{fill:var(--blue)}
+svg .l.on{opacity:1}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:14px}
+.bar>div{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:#eef1f4;color:var(--ink);cursor:pointer}
+button.main{background:#ffd54a}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
+button[aria-pressed=true]{background:var(--green);color:#fff}
+#dots{display:flex;flex-wrap:wrap;justify-content:center;gap:0}
+#dots button{width:30px;height:44px;min-height:0;padding:0;background:none;display:grid;place-items:center}
+#dots button::after{content:"";width:12px;height:12px;border-radius:50%;background:#6d7a86}
+#dots button.on::after{background:#ffd54a;transform:scale(1.3)}
+#dots button.q::after{border-radius:3px}
+.qq{font-size:clamp(19px,2.6vw,24px);margin:4px 0 14px}
+.opts{display:grid;gap:10px;max-width:640px}
+.opt{text-align:start;background:#fff;border:2px solid #c9d1d9;padding:10px 16px;font-size:18px}
+.opt:disabled{opacity:1}
+.opt.ok{background:#e2f5e7;border-color:var(--green);color:var(--green)}
+.opt.no{background:#fde5e5;border-color:var(--red);color:var(--red)}
+#fb{margin-top:14px;max-width:640px}
+#fb p{margin:0 0 10px;font-size:18px}
+#fb button{margin:0 0 8px 8px}
+.score{font:700 72px/1 "Aref Ruqaa",serif;color:var(--green);margin:10px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>الدولة العباسية</h1><span>سبورة الدرس · (١٣٢ : ٦٥٦) هـ</span><a class="back" href="../#boards">رجوع للسبورة الذكية</a></header>
+  <div class="say"><b>الأستاذ</b><p id="say">...</p></div>
+  <div class="board" id="board" aria-live="polite"></div>
+  <div class="tray"></div>
+  <div class="bar">
+    <div><button id="prev">السابق</button><button id="next" class="main">التالي</button></div>
+    <div id="dots"></div>
+    <div><button id="redraw">ارسم تاني</button><button id="read" aria-pressed="false" hidden>اسمع الشرح</button></div>
+  </div>
+</div>
+<script>
+{
+const A=(x1,y1,x2,y2,c='')=>{const a=Math.atan2(y2-y1,x2-x1),h=13,s=.45,f=n=>n.toFixed(1);
+  return `<path class="d ${c}" d="M${x1} ${y1}L${x2} ${y2}"/><path class="d ${c}" d="M${f(x2-h*Math.cos(a-s))} ${f(y2-h*Math.sin(a-s))}L${x2} ${y2}L${f(x2-h*Math.cos(a+s))} ${f(y2-h*Math.sin(a+s))}"/>`};
+const T=(x,y,t,c='',s=18)=>`<text class="l ${c}" x="${x}" y="${y}" font-size="${s}">${t}</text>`;
+
+const rows=[['أبو العباس','(١٣٢ : ١٣٦) هـ','العاصمة الأنبار'],['المنصور','(١٣٦ : ١٥٨) هـ','بنى بغداد'],['الرشيد','(١٧٠ : ١٩٣) هـ','بيت الحكمة'],['المأمون','(١٩٨ : ٢١٨) هـ','أول مرصد فلكي'],['المعتصم','(٢١٨ : ٢٢٧) هـ','سامراء وفتح عمورية']];
+const star=(x,y,c='r')=>`<path class="d ${c}" d="M${x} ${y-10}L${x+3} ${y-3}L${x+10} ${y}L${x+3} ${y+3}L${x} ${y+10}L${x-3} ${y+3}L${x-10} ${y}L${x-3} ${y-3}Z"/>`;
+const tower=(x,y)=>`<path class="d k" d="M${x-8} ${y}L${x-5} ${y-36}H${x+5}L${x+8} ${y}Z"/><circle class="d r" cx="${x}" cy="${y-42}" r="4"/>`;
+
+const B=[
+{t:'ثانيًا: عصر الدولة العباسية (١٣٢ : ٦٥٦) هـ',
+ say:'بعد الدولة الأموية جت الدولة العباسية. قامت بعد ما الأمويين اتهزموا في معركة الزاب الكبرى سنة ١٣٢ هجرية، وفضلت أكتر من خمس قرون، من ١٣٢ لحد ٦٥٦ هجرية.',
+ x:['قامت بعد هزيمة الأمويين في <u>معركة الزاب الكبرى</u> عام <span class="r">١٣٢ هـ</span>','استمرت <span class="b">أكثر من خمسة قرون</span>','عصر الدولة العباسية <span class="r">(١٣٢ : ٦٥٦) هـ</span>'],
+ s:'<path class="d k" d="M135 35L235 135"/><path class="d r" d="M222 148L248 122"/><path class="d k" d="M235 135L262 162"/><path class="d k" d="M265 35L165 135"/><path class="d r" d="M178 148L152 122"/><path class="d k" d="M165 135L138 162"/>'
+  +T(200,198,'معركة الزاب الكبرى','b',20)+T(200,224,'١٣٢ هـ','r',18)
+  +A(360,275,40,275,'r')+'<path class="d r" d="M360 265V285M40 265V285"/>'+T(200,265,'أكثر من خمسة قرون','',15)+T(355,307,'١٣٢ هـ','',15)+T(45,307,'٦٥٦ هـ','',15)},
+
+{t:'العصر العباسي الأول والثاني',
+ say:'الفترة العباسية بتتقسم لعصرين. العصر العباسي الأول اتعرف بالعصر الذهبي. ليه؟ لأنه تميز بقوة الخلفاء وازدهار العلوم والثقافة. أما العصر العباسي التاني فكان عصر الضعف والانقسام.',
+ x:['تنقسم فترتها إلى <span class="r">عصرين</span>:','١- <span class="b">العصر العباسي الأول</span> يُعرف بـ <u>العصر الذهبي</u>','بم تفسر؟ <span class="r">لأنه تميز بقوة الخلفاء وازدهار العلوم والثقافة</span>','٢- <span class="b">العصر العباسي الثاني</span>: عصر الضعف والانقسام'],
+ s:'<rect class="d" x="215" y="40" width="170" height="60" rx="12"/>'+T(300,78,'العصر الأول','b',20)+A(300,250,300,118,'g')+star(300,175,'g')+T(300,285,'العصر الذهبي','g',18)
+  +'<rect class="d" x="15" y="40" width="170" height="60" rx="12"/>'+T(100,78,'العصر الثاني','b',20)+'<path class="d r" d="M100 118V168M88 170L112 178L88 186"/>'+A(100,190,100,250,'r')+T(100,285,'ضعف وانقسام','r',18)},
+
+{t:'أبرز خلفاء العصر العباسي الأول',
+ say:'أبرز خلفاء العصر العباسي الأول خمسة: أبو العباس عبد الله، وأبو جعفر المنصور، وهارون الرشيد، والمأمون بن هارون، والمعتصم بالله. كل واحد فيهم ليه إنجازات ميزت العصر ده.',
+ x:['<span class="b">١-</span> أبو العباس عبد الله (١٣٢ : ١٣٦) هـ','<span class="b">٢-</span> أبو جعفر المنصور (١٣٦ : ١٥٨) هـ','<span class="b">٣-</span> هارون الرشيد (١٧٠ : ١٩٣) هـ','<span class="b">٤-</span> المأمون بن هارون (١٩٨ : ٢١٨) هـ','<span class="b">٥-</span> المعتصم بالله (٢١٨ : ٢٢٧) هـ'],
+ s:A(392,160,8,160)+[[360,'أبو العباس',125],[280,'المنصور',205],[200,'الرشيد',125],[120,'المأمون',205],[40,'المعتصم',125]].map(([x,n,y],i)=>`<circle class="d r" cx="${x}" cy="160" r="14"/>`+T(x,166,'١٢٣٤٥'[i],'r',16)+T(x,y,n,'b',17)).join('')+T(200,60,'العصر العباسي الأول','r',24)+T(200,280,'بالترتيب','',16)},
+
+{t:'١- أبو العباس عبد الله (١٣٢ : ١٣٦) هـ',
+ say:'أول خليفة عباسي: أبو العباس عبد الله. هو اللي وضع أسس الدولة الجديدة، ونقل عاصمة الخلافة لمدينة الأنبار في العراق. واهتم براحة الحجاج. الدليل؟ جدد الطريق بين مكة والكوفة، وحط عليه منارات ترشد المسافرين.',
+ x:['وضع أسس <u>الدولة الجديدة</u>','نقل عاصمة الخلافة إلى <span class="b">مدينة الأنبار في العراق</span>','اهتم براحة الحجاج ← دلل؟ <span class="r">جدد الطريق بين مكة والكوفة، وزوده بالمنارات لإرشاد المسافرين</span>'],
+ s:'<rect class="d k" x="40" y="250" width="40" height="40"/>'+T(60,314,'مكة','b',17)+'<circle class="d k" cx="345" cy="72" r="14"/>'+T(345,40,'الكوفة','b',17)
+  +'<path class="d" d="M80 262C160 250 160 170 230 160C300 150 290 95 332 78"/>'+tower(150,214)+tower(240,156)+tower(300,112)+T(120,135,'منارات لإرشاد المسافرين','r',15)},
+
+{t:'٢- أبو جعفر المنصور (١٣٦ : ١٥٨) هـ',
+ say:'تاني خليفة: أبو جعفر المنصور، وده بيتقال عليه المؤسس الحقيقي للدولة العباسية. قضى على الثورات والفتن، ونشر الأمن والاستقرار في كل أرجاء الدولة. وبنى مدينة بغداد وخلاها عاصمة الخلافة.',
+ x:['<u>المؤسس الحقيقي</u> للدولة العباسية','قضى على الثورات والفتن، ونشر الأمن والاستقرار في أرجاء الدولة','بنى <span class="b">مدينة بغداد</span>، وجعلها <span class="r">عاصمة الخلافة</span>'],
+ s:'<circle class="d k" cx="200" cy="150" r="110"/><circle class="d" cx="200" cy="150" r="80"/><circle class="d r" cx="200" cy="150" r="32"/>'
+  +'<rect class="d k" x="190" y="31" width="20" height="18"/><rect class="d k" x="190" y="251" width="20" height="18"/><rect class="d k" x="301" y="140" width="18" height="20"/><rect class="d k" x="81" y="140" width="18" height="20"/>'
+  +T(200,157,'بغداد','r',20)+T(200,305,'عاصمة الخلافة','b',20)},
+
+{t:'٣- هارون الرشيد (١٧٠ : ١٩٣) هـ',
+ say:'تالت واحد: هارون الرشيد، أشهر خلفاء الدولة العباسية، واشتهر بحبه للعلم والعلماء. أسس مكتبة اسمها بيت الحكمة في بغداد، وأنشأ سوق الوراقين عشان الكتب تتنسخ وتتباع. وكمان أقام علاقات قوية مع ملوك أوروبا، والدولة الإسلامية اتوسعت في عهده.',
+ x:['<u>أشهر خلفاء الدولة العباسية</u>، واشتهر بحبه للعلم والعلماء','أسس مكتبة <span class="b">(بيت الحكمة)</span> في بغداد','أنشأ <span class="b">سوق الوراقين</span> في بغداد لنسخ الكتب وبيعها','أقام علاقات قوية مع <span class="r">ملوك أوروبا</span>','توسعت الدولة الإسلامية في عهده'],
+ s:'<rect class="d k" x="20" y="40" width="170" height="170"/><path class="d k" d="M20 97H190M20 154H190"/><path class="d" d="'+[0,1,2].map(r=>[...Array(8)].map((_,i)=>`M${36+i*20} ${48+r*57}V${94+r*57}`).join('')).join('')+'"/>'+T(105,240,'بيت الحكمة','b',20)
+  +'<circle class="d" cx="292" cy="80" r="30"/>'+T(292,86,'بغداد','',15)+A(280,112,280,196,'r')+A(305,196,305,112,'r')+T(350,160,'علاقات قوية','r',14)
+  +'<rect class="d k" x="235" y="200" width="125" height="44" rx="8"/>'+T(297,228,'ملوك أوروبا','',15)},
+
+{t:'٤- المأمون بن هارون (١٩٨ : ٢١٨) هـ',
+ say:'رابع خليفة: المأمون بن هارون، وده اهتم بالعلوم والفلك. دعم العلماء والمفكرين في كل العلوم، وشجع على ترجمة الكتب من الحضارات التانية. وأنشأ أول مرصد فلكي في بغداد. بم تفسر؟ لرصد النجوم.',
+ x:['اهتم <u>بالعلوم والفلك</u>','دعم العلماء والمفكرين في مختلف العلوم','شجع على <span class="b">ترجمة الكتب</span> من الحضارات الأخرى','أنشأ <span class="b">أول مرصد فلكي في بغداد</span> ← بم تفسر؟ <span class="r">لرصد النجوم</span>'],
+ s:'<rect class="d k" x="40" y="200" width="150" height="80"/><path class="d" d="M55 200C55 130 175 130 175 200"/><path class="d k" d="M140 150L205 95" style="stroke-width:7"/>'+star(250,55)+star(320,90)+star(235,120)+T(115,305,'أول مرصد فلكي','b',18)+T(300,135,'النجوم','r',16)
+  +'<rect class="d k" x="320" y="200" width="60" height="75" rx="4"/><rect class="d" x="215" y="200" width="60" height="75" rx="4"/>'+A(315,237,282,237,'r')+T(350,243,'لغات أخرى','',11)+T(245,243,'العربية','b',13)+T(298,305,'ترجمة الكتب','b',18)},
+
+{t:'٥- المعتصم بالله (٢١٨ : ٢٢٧) هـ',
+ say:'خامس خليفة: المعتصم بالله. اهتم ببناء جيش قوي وضم له الجنود الأتراك. وأنشأ مدينة سامراء عشان تبقى مقر للخلافة. ونجح في فتح مدينة عمورية.',
+ x:['اهتم ببناء <u>جيش قوي</u> وضم إليه <span class="b">الجنود الأتراك</span>','أنشأ <span class="b">مدينة سامراء</span> لتكون مقرًا للخلافة','نجح في <span class="r">فتح مدينة عمورية</span>'],
+ s:'<path class="d" d="M60 60H170V140C170 200 115 225 115 225C115 225 60 200 60 140Z"/>'+T(115,125,'الجنود','',15)+T(115,148,'الأتراك','',15)+T(115,258,'جيش قوي','b',20)
+  +'<path class="d k" d="M230 280V180H250V165H270V180H290V165H310V180H330V165H350V180H370V280Z"/><path class="d k" d="M300 165V100"/><path class="d r" d="M300 100L340 115L300 130"/>'+T(300,305,'فتح عمورية','r',18)},
+
+{t:'٦- أسباب سقوط الدولة العباسية',
+ say:'ليه الدولة العباسية سقطت؟ أسباب كتير: الصراع بين الأمراء العباسيين على الحكم، وضعف الخلفاء في نهاية العصر العباسي التاني، وسيطرة العناصر غير العربية على نظام الحكم. كل ده أدى في الآخر لسقوط الدولة العباسية على إيد المغول سنة ٦٥٦ هجرية.',
+ x:['<span class="r">تعددت أسباب ضعف وسقوط الدولة العباسية ومنها:</span>','١- <span class="b">الصراع بين الأمراء العباسيين</span> على الحكم','٢- <span class="b">ضعف الخلفاء العباسيين</span> في نهاية العصر العباسي الثاني','٣- <span class="b">سيطرة العناصر غير العربية</span> على نظام الحكم','كل ذلك أدى إلى سقوط الدولة العباسية على يد <u>المغول</u> سنة <span class="r">٦٥٦ هـ</span>'],
+ s:'<path class="d k" d="M150 40H250V60H150Z"/><path class="d k" d="M165 60V250M235 60V250"/><path class="d k" d="M140 250H260V272H140Z"/>'
+  +'<path class="d r" d="M165 100L188 112L176 125"/><path class="d r" d="M235 150L212 162L224 178"/><path class="d r" d="M165 200L190 212L178 228"/>'
+  +T(125,118,'١','r',22)+T(275,170,'٢','r',22)+T(125,220,'٣','r',22)+T(200,305,'السقوط على يد المغول ٦٥٦ هـ','r',17)},
+
+{t:'أوجه الاستفادة من الدرس',
+ say:'نلم الدرس: الدولتين الأموية والعباسية اهتموا بالعلم ونشر الإسلام. والدرس المهم: التقدم بييجي من خلال العدل والاجتهاد. بص على الجدول ده وراجع كل خليفة وأهم إنجاز له. يلا على الأسئلة!',
+ x:['<span class="r">تعلمت من الدرس أن:</span>','الدولتين الأموية والعباسية <span class="b">اهتمتا بالعلم ونشر الإسلام</span>','<u>التقدم يأتي من خلال العدل والاجتهاد</u>','ملخص: كل خليفة وأهم إنجاز ←'],
+ s:rows.map(([a,y0,b],i)=>{const y=8+i*62;return `<rect class="d" x="262" y="${y}" width="128" height="50" rx="10"/>`+A(258,y+25,212,y+25,'r')+`<rect class="d k" x="10" y="${y}" width="198" height="50" rx="10"/>`+T(326,y+22,a,'b',16)+T(326,y+41,y0,'',11)+T(109,y+31,b,'',14.5)}).join('')}
+];
+
+const Q=[
+ {q:'بم تفسر: يُعرف العصر العباسي الأول بالعصر الذهبي؟',o:['لأنه عصر الضعف والانقسام','لأنه تميز بقوة الخلفاء وازدهار العلوم والثقافة','لأن العاصمة اتنقلت فيه إلى سامراء'],a:1,
+  why:'الضعف والانقسام ده وصف العصر العباسي الثاني. العصر الأول اتسمى الذهبي لأنه تميز بقوة الخلفاء وازدهار العلوم والثقافة.',b:1},
+ {q:'مين المؤسس الحقيقي للدولة العباسية واللي بنى مدينة بغداد؟',o:['أبو العباس عبد الله','هارون الرشيد','أبو جعفر المنصور'],a:2,
+  why:'أبو العباس وضع أسس الدولة ونقل العاصمة للأنبار، لكن أبو جعفر المنصور هو المؤسس الحقيقي وهو اللي بنى بغداد وجعلها عاصمة الخلافة.',b:4},
+ {q:'مكتبة «بيت الحكمة» في بغداد أسسها مين؟',o:['هارون الرشيد','المعتصم بالله','أبو العباس عبد الله'],a:0,
+  why:'هارون الرشيد اشتهر بحبه للعلم والعلماء، وأسس مكتبة بيت الحكمة وسوق الوراقين في بغداد.',b:5},
+ {q:'بم تفسر: أنشأ المأمون أول مرصد فلكي في بغداد؟',o:['لإرشاد المسافرين بين مكة والكوفة','لرصد النجوم','لنسخ الكتب وبيعها'],a:1,
+  why:'إرشاد المسافرين كان بالمنارات أيام أبو العباس، ونسخ الكتب في سوق الوراقين. المرصد الفلكي كان لرصد النجوم.',b:6},
+ {q:'إيه من دول مش من أسباب سقوط الدولة العباسية؟',o:['الصراع بين الأمراء العباسيين على الحكم','ضعف الخلفاء في نهاية العصر العباسي الثاني','سيطرة العناصر غير العربية على نظام الحكم','ترجمة الكتب من الحضارات الأخرى'],a:3,
+  why:'ترجمة الكتب كانت من إنجازات المأمون اللي قوّت العلم، مش من أسباب السقوط. الدولة سقطت على يد المغول سنة ٦٥٦ هـ.',b:8}
+];
+
+const $=s=>document.querySelector(s),board=$('#board'),say=$('#say'),dots=$('#dots'),N=B.length+1;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,qi=0,score=0,answered=false,timers=[],readOn=false,voice=null;
+
+dots.innerHTML=Array.from({length:N},(_,i)=>`<button data-i="${i}" class="${i==B.length?'q':''}" aria-label="${i<B.length?'السبورة '+(i+1):'الأسئلة'}"></button>`).join('');
+
+function speak(t){if(!voice)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.95;speechSynthesis.speak(u)}
+
+function finish(){timers.forEach(clearTimeout);timers=[];board.querySelectorAll('.w,.d,.l').forEach(e=>{e.style.transition='none';e.classList.add('on');if(e.classList.contains('d'))e.style.strokeDashoffset=0})}
+
+function animate(){
+  const els=[...board.querySelectorAll('.w,.d,.l')];
+  if(still)return finish();
+  let t=250;
+  for(const e of els){
+    let dur,prop;
+    if(e.classList.contains('d')){const n=e.getTotalLength();e.style.strokeDasharray=n+' '+n;e.style.strokeDashoffset=n;dur=Math.min(1100,250+n*2);prop='stroke-dashoffset';}
+    else if(e.classList.contains('w')){dur=Math.min(2300,250+e.textContent.length*32);prop='clip-path';}
+    else{dur=350;prop='opacity';}
+    timers.push(setTimeout(()=>{e.style.transition=`${prop} ${dur}ms ease-in-out`;e.classList.add('on');if(prop=='stroke-dashoffset')e.style.strokeDashoffset=0},t));
+    t+=prop=='opacity'?200:dur+120;
+  }
+}
+
+function quiz(){
+  board.classList.add('quiz');
+  if(qi>=Q.length){
+    say.textContent='خلصنا الأسئلة! شوف نتيجتك.';
+    const line=score==Q.length?'ممتاز! إنت فاهم الدولة العباسية كويس جداً.':score>=Q.length-2?'شاطر! راجع السبورة اللي غلطت فيها وهتبقى تمام.':'ولا يهمك، ارجع للسبورات تاني وجرّب كمان مرة. إنت قدها!';
+    board.innerHTML=`<h2>نتيجتك</h2><p class="score">${score} / ${Q.length}</p><p class="qq">${line}</p><button class="main" data-re>جرّب الأسئلة تاني</button>`;
+    return;
+  }
+  say.textContent='وقت الأسئلة! اختار الإجابة الصح، ولو غلطت هقولك السبب وأرجّعك للسبورة.';
+  const q=Q[qi];
+  board.innerHTML=`<h2>سؤال ${qi+1} من ${Q.length}</h2><p class="qq">${q.q}</p><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-o="${i}">${o}</button>`).join('')}</div><div id="fb" aria-live="polite"></div>`;
+}
+
+function render(){
+  timers.forEach(clearTimeout);timers=[];
+  if(voice)speechSynthesis.cancel();
+  board.classList.remove('quiz');
+  if(cur<B.length){
+    const b=B[cur];
+    say.textContent=b.say;
+    board.innerHTML=`<h2 class="w">${b.t}</h2><div class="cols"><div class="txt">${b.x.map(l=>`<p class="w">${l}</p>`).join('')}</div><svg viewBox="0 0 400 320" role="img" aria-label="${b.t}">${b.s}</svg></div>`;
+    animate();
+  }else quiz();
+  dots.querySelectorAll('button').forEach((d,i)=>{d.classList.toggle('on',i==cur);d.setAttribute('aria-current',i==cur?'step':'false')});
+  $('#prev').disabled=cur==0;
+  $('#next').disabled=cur==B.length;
+  $('#next').textContent=cur==B.length-1?'الأسئلة':'التالي';
+  $('#redraw').disabled=cur==B.length;
+  if(readOn)speak(say.textContent);
+}
+const go=i=>{cur=Math.max(0,Math.min(N-1,i));render();scrollTo({top:0,behavior:still?'auto':'smooth'})};
+
+$('#prev').onclick=()=>go(cur-1);
+$('#next').onclick=()=>go(cur+1);
+$('#redraw').onclick=()=>render();
+dots.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key=='ArrowLeft')go(cur+1);if(e.key=='ArrowRight')go(cur-1)});
+
+board.onclick=e=>{
+  if(cur<B.length)return finish();
+  const o=e.target.closest('[data-o]'),q=Q[qi];
+  if(o&&!answered){
+    answered=true;const ok=+o.dataset.o==q.a;if(ok)score++;
+    board.querySelectorAll('.opt').forEach((x,i)=>{x.disabled=true;if(i==q.a)x.classList.add('ok');else if(x==o)x.classList.add('no')});
+    $('#fb').innerHTML=(ok?'<p class="g">برافو! إجابة صح.</p>':`<p class="r">${q.why}</p><button data-back="${q.b}">ارجع للسبورة ${q.b+1}</button>`)
+      +`<button class="main" data-nx>${qi<Q.length-1?'السؤال اللي بعده':'شوف النتيجة'}</button>`;
+    return;
+  }
+  if(e.target.closest('[data-nx]')){qi++;answered=false;render()}
+  const bk=e.target.closest('[data-back]');if(bk){qi++;answered=false;go(+bk.dataset.back)}
+  if(e.target.closest('[data-re]')){qi=0;score=0;answered=false;render()}
+};
+
+if('speechSynthesis' in window){
+  const pick=()=>{const v=speechSynthesis.getVoices();voice=v.find(x=>/^ar[-_]EG/i.test(x.lang))||v.find(x=>/^ar/i.test(x.lang))||null;$('#read').hidden=!voice};
+  pick();speechSynthesis.addEventListener('voiceschanged',pick);
+}
+$('#read').onclick=()=>{readOn=!readOn;$('#read').setAttribute('aria-pressed',readOn);readOn?speak(say.textContent):speechSynthesis.cancel()};
+
+const h=window.claude?.hot;
+h?.snapshot?.(()=>({cur,qi,score}));
+const start=d=>{cur=d?.cur|0;qi=d?.qi|0;score=d?.score|0;render()};
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>

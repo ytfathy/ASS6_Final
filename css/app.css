@@ -85,7 +85,7 @@ main:focus{outline:0}
   box-shadow:0 12px 0 var(--d),0 30px 40px rgba(0,0,0,.35);transition:transform .2s cubic-bezier(.3,1.4,.5,1),box-shadow .2s;overflow:hidden;transform-style:preserve-3d}
 .door:hover{transform:translateY(-8px) rotate3d(1,-.6,0,5deg);box-shadow:0 20px 0 var(--d),0 40px 50px rgba(0,0,0,.4)}
 .door:active{transform:translateY(6px);box-shadow:0 4px 0 var(--d)}
-.door.r{--c:var(--royal);--d:#123a8f}.door.y{--c:var(--gold);--d:#b8860b}.door.o{--c:var(--orange);--d:#c25e00}.door.p{--c:var(--purple);--d:#4b2aa3}
+.door.r{--c:var(--royal);--d:#123a8f}.door.y{--c:var(--gold);--d:#b8860b}.door.o{--c:var(--orange);--d:#c25e00}.door.p{--c:var(--purple);--d:#4b2aa3}.door.g{--c:#17a568;--d:#0e7a4b}
 .door .art{height:170px;background:var(--c);position:relative;display:grid;place-items:center;overflow:hidden}
 .door .art svg{width:150px;height:150px;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
 .door:hover .art svg{transform:scale(1.12) rotate(-4deg)}
@@ -596,3 +596,4 @@ main:focus{outline:0}
 /* phones: 7 menu icons + XP + sound must fit the top bar (placed last so it wins over the wider breakpoints above) */
 @media(max-width:480px){.top .wrap{gap:4px}.nav{gap:0}.nav a{padding:6px}.top .brand{display:none}.top .hud{margin-inline-end:auto}}
 @media(max-width:360px){.nav a{padding:5px}.nav a svg{width:17px;height:17px}.hud-snd{width:32px;height:32px}}
+.lvid video{display:block;width:100%;max-height:62vh;margin:8px auto 4px;border-radius:14px;background:#000}

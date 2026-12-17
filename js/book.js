@@ -6,6 +6,7 @@ const B=window.BOOK;
 const byId=id=>B.lessons.find(l=>l.id===id);
 const scan=p=>({src:'pages/book/p'+String(p+B.pageOffset).padStart(3,'0')+'.jpg',cap:'كتاب الطالب – صفحة '+ar(p)});
 const range=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return r;};
+const VIDEO=['u1l4','u2l1','u2l2','u2l3']; // lessons with a summary video: assets/video/<id>.mp4 + <id>.jpg cover
 const li=a=>a.map(x=>'<li>'+esc(x)+'</li>').join('');
 const sayBtn='<button class="say" data-say aria-label="اقرأ هذه الفقرة">'+icon('speaker')+'</button>';
 
@@ -86,6 +87,7 @@ function lesson(v,m){
       <button class="icon-btn" data-a="read" aria-label="اقرأ اللوحة بصوت مسموع" title="اقرأ بصوت مسموع">${icon('speaker')}</button>
       <button class="icon-btn" data-a="full" aria-label="ملء الشاشة" title="ملء الشاشة">${icon('full')}</button></div>
     <details class="objectives"><summary>أهداف الدرس</summary><ul>${li(L.objectives)}</ul></details>
+    ${VIDEO.includes(L.id)?`<details class="objectives lvid" open><summary>🎬 فيديو ملخص الدرس</summary><video controls preload="none" playsinline poster="assets/video/${L.id}.jpg" src="assets/video/${L.id}.mp4">متصفحك لا يدعم تشغيل الفيديو.</video></details>`:''}
     <div class="steps" role="tablist">${L.panels.map((p,i)=>`<button role="tab" aria-selected="${i===pi}" class="${i===pi?'on':st.seen[i]?'seen':''}" data-p="${i}"><i>${st.seen[i]&&i!==pi?'✓':ar(i+1)}</i>${esc(p.title)}</button>`).join('')}</div>
     <article class="sheet${full?' full':''}" style="--z:${z}" id="sheet">
       <div class="phead"><h2>${esc(P.title)}</h2><span class="src">المصدر: كتاب الطالب – ${P.src.length>1?'الصفحات':'صفحة'} ${P.src.map(ar).join('، ')}</span>${full?`<button class="btn sm gold" data-a="full">${icon('close')} خروج من ملء الشاشة</button>`:''}</div>
