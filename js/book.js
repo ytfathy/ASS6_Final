@@ -6,7 +6,9 @@ const B=window.BOOK;
 const byId=id=>B.lessons.find(l=>l.id===id);
 const scan=p=>({src:'pages/book/p'+String(p+B.pageOffset).padStart(3,'0')+'.jpg',cap:'كتاب الطالب – صفحة '+ar(p)});
 const range=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return r;};
-const VIDEO=['u1l4','u2l1','u2l2','u2l3']; // lessons with a summary video: assets/video/<id>.mp4 + <id>.jpg cover
+const VIDEO=['u1l4','u2l1','u2l2','u2l3','u2l4'];
+const VIDEO2={u2l4:'🎞️ قصة الدولة الأموية بالصور'}; // second video: assets/video/<id>-story.mp4 + .jpg
+const SLIDES={u2l4:8}; // slide deck pages: assets/slides/<id>-<n>.webp // lessons with a summary video: assets/video/<id>.mp4 + <id>.jpg cover
 const li=a=>a.map(x=>'<li>'+esc(x)+'</li>').join('');
 const sayBtn='<button class="say" data-say aria-label="اقرأ هذه الفقرة">'+icon('speaker')+'</button>';
 
@@ -88,6 +90,8 @@ function lesson(v,m){
       <button class="icon-btn" data-a="full" aria-label="ملء الشاشة" title="ملء الشاشة">${icon('full')}</button></div>
     <details class="objectives"><summary>أهداف الدرس</summary><ul>${li(L.objectives)}</ul></details>
     ${VIDEO.includes(L.id)?`<details class="objectives lvid" open><summary>🎬 فيديو ملخص الدرس</summary><video controls preload="none" playsinline poster="assets/video/${L.id}.jpg" src="assets/video/${L.id}.mp4">متصفحك لا يدعم تشغيل الفيديو.</video></details>`:''}
+    ${VIDEO2[L.id]?`<details class="objectives lvid"><summary>${VIDEO2[L.id]}</summary><video controls preload="none" playsinline poster="assets/video/${L.id}-story.jpg" src="assets/video/${L.id}-story.mp4">متصفحك لا يدعم تشغيل الفيديو.</video></details>`:''}
+    ${SLIDES[L.id]?`<details class="objectives lslides"><summary>📑 شرائح الدرس (${ar(SLIDES[L.id])} شرائح)</summary><div class="slgrid">${Array.from({length:SLIDES[L.id]},(_,i)=>`<figure data-sl="${i}" tabindex="0" role="button" aria-label="الشريحة ${ar(i+1)}"><img loading="lazy" src="assets/slides/${L.id}-${i+1}.webp" alt="الشريحة ${ar(i+1)}"></figure>`).join('')}</div></details>`:''}
     <div class="steps" role="tablist">${L.panels.map((p,i)=>`<button role="tab" aria-selected="${i===pi}" class="${i===pi?'on':st.seen[i]?'seen':''}" data-p="${i}"><i>${st.seen[i]&&i!==pi?'✓':ar(i+1)}</i>${esc(p.title)}</button>`).join('')}</div>
     <article class="sheet${full?' full':''}" style="--z:${z}" id="sheet">
       <div class="phead"><h2>${esc(P.title)}</h2><span class="src">المصدر: كتاب الطالب – ${P.src.length>1?'الصفحات':'صفحة'} ${P.src.map(ar).join('، ')}</span>${full?`<button class="btn sm gold" data-a="full">${icon('close')} خروج من ملء الشاشة</button>`:''}</div>
@@ -115,6 +119,7 @@ function lesson(v,m){
     const card=t.closest('[data-card]');if(card){const o=card.classList.toggle('open');card.setAttribute('aria-expanded',o);return;}
     const per=t.closest('[data-person]');if(per){const o=per.parentNode.classList.toggle('open');per.setAttribute('aria-expanded',o);return;}
     const say=t.closest('[data-say]');if(say){const blk=say.closest('.blk');const i=App.$$('.blocks>.blk',v).indexOf(blk);App.tts.speak([{el:blk,text:blockText(L.panels[pi].blocks[i])}],L.panels[pi].title);return;}
+    const sl=t.closest('[data-sl]');if(sl){App.lightbox(Array.from({length:SLIDES[L.id]},(_,i)=>({src:`assets/slides/${L.id}-${i+1}.webp`,cap:`${L.title} • الشريحة ${ar(i+1)}`})),+sl.dataset.sl);return;}
     const zf=t.closest('[data-zoom]');if(zf){App.lightbox([{src:zf.dataset.zoom,cap:zf.dataset.cap}],0);return;}
     const sc=t.closest('[data-scan]');if(sc){const b=L.panels[pi].blocks.find(x=>x.t==='pages');App.lightbox(b.pages.map(scan),+sc.dataset.scan);return;}
     const ss=t.closest('[data-src]');if(ss){App.lightbox(L.panels[pi].src.map(scan),+ss.dataset.src);return;}

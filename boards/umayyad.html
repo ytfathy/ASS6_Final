@@ -73,7 +73,7 @@ button[aria-pressed=true]{background:var(--green);color:#fff}
   <div class="bar">
     <div><button id="prev">السابق</button><button id="next" class="main">التالي</button></div>
     <div id="dots"></div>
-    <div><button id="redraw">ارسم تاني</button><button id="read" aria-pressed="false" hidden>اسمع الشرح</button></div>
+    <div><button id="redraw">ارسم تاني</button><button id="read" aria-pressed="false">اسمع الشرح</button></div>
   </div>
 </div>
 <script>
@@ -194,7 +194,11 @@ let cur=0,qi=0,score=0,answered=false,timers=[],readOn=false,voice=null;
 
 dots.innerHTML=Array.from({length:N},(_,i)=>`<button data-i="${i}" class="${i==B.length?'q':''}" aria-label="${i<B.length?'السبورة '+(i+1):'الأسئلة'}"></button>`).join('');
 
-function speak(t){if(!voice)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.95;speechSynthesis.speak(u)}
+/* each board has a recorded narration (ElevenLabs) in audio/; the browser voice is only a fallback */
+const AUD='umayyad';let aud=null;
+function hush(){if(aud){aud.pause();aud=null}if(voice)speechSynthesis.cancel()}
+function speak(t){hush();if(cur<B.length){const a=aud=new Audio(`audio/${AUD}-${cur+1}.mp3`);a.onerror=()=>{if(aud===a){aud=null;tts(t)}};a.play().catch(()=>{});return}tts(t)}
+function tts(t){if(!voice)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.95;speechSynthesis.speak(u)}
 
 function finish(){timers.forEach(clearTimeout);timers=[];board.querySelectorAll('.w,.d,.l').forEach(e=>{e.style.transition='none';e.classList.add('on');if(e.classList.contains('d'))e.style.strokeDashoffset=0})}
 
@@ -227,7 +231,7 @@ function quiz(){
 
 function render(){
   timers.forEach(clearTimeout);timers=[];
-  if(voice)speechSynthesis.cancel();
+  hush();
   board.classList.remove('quiz');
   if(cur<B.length){
     const b=B[cur];
@@ -266,10 +270,10 @@ board.onclick=e=>{
 };
 
 if('speechSynthesis' in window){
-  const pick=()=>{const v=speechSynthesis.getVoices();voice=v.find(x=>/^ar[-_]EG/i.test(x.lang))||v.find(x=>/^ar/i.test(x.lang))||null;$('#read').hidden=!voice};
+  const pick=()=>{const v=speechSynthesis.getVoices();voice=v.find(x=>/^ar[-_]EG/i.test(x.lang))||v.find(x=>/^ar/i.test(x.lang))||null};
   pick();speechSynthesis.addEventListener('voiceschanged',pick);
 }
-$('#read').onclick=()=>{readOn=!readOn;$('#read').setAttribute('aria-pressed',readOn);readOn?speak(say.textContent):speechSynthesis.cancel()};
+$('#read').onclick=()=>{readOn=!readOn;$('#read').setAttribute('aria-pressed',readOn);readOn?speak(say.textContent):hush()};
 
 const h=window.claude?.hot;
 h?.snapshot?.(()=>({cur,qi,score}));
