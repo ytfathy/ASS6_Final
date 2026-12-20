@@ -48,6 +48,7 @@ function blockText(b){switch(b.t){
  case'ask':return b.kind+':\n'+b.q.map(x=>'؟ '+x).join('\n');default:return '';}}
 
 /* ---------- hub ---------- */
+const testTile=t=>{const st=state.assess[t.id]||{};return `<a class="tile" href="#sheet-${t.id}" style="--c:var(--royal)">${st.submitted?`<span class="tick" title="مكتمل">${icon('check')}</span>`:''}<span class="ic">${icon('clip')}</span><h3>${esc(t.title)}</h3><small>أسئلة تفاعلية بتصحيح آلي • صفحات الكتاب ${ar(t.pages[0])}–${ar(t.pages[1])}</small><span class="row">${st.submitted?`<span class="pill g">${st.sc?ar(st.sc.p)+' / '+ar(st.sc.n):'مكتمل'}</span>`:Object.keys(st.ans||{}).length?'<span class="pill y">قيد الحل</span>':'<span class="pill">لم يبدأ</span>'}</span></a>`;};
 function hub(v){
   const pr=App.progress.book();
   v.innerHTML=`<nav class="crumbs"><a href="#home">الرئيسية</a> ‹ <span>ذاكر من كتاب المدرسة</span></nav>
@@ -55,13 +56,13 @@ function hub(v){
    <div class="stat"><div class="box"><b>${ar(pr.done)} / ${ar(pr.total)}</b><small>دروس مكتملة</small></div><div class="box"><b>${ar(pr.visited)}</b><small>دروس تمت زيارتها</small></div><div class="box"><b>${ar(pr.pct)}٪</b><small>نسبة الإنجاز</small></div></div></div>
   ${B.units.map(u=>`<section class="unit"><h2><span class="n">الوحدة ${ar(u.n)}</span>${esc(u.title)}</h2><div class="grid" style="--c:var(--teal)">
    ${B.lessons.filter(l=>l.unit===u.n).map(l=>{const st=state.lessons[l.id]||{};return `<a class="tile" href="#lesson-${l.id}">${st.done?`<span class="tick" title="مكتمل">${icon('check')}</span>`:''}<span class="ic">${icon(l.icon)}</span><h3>${esc(l.title)}</h3><small>الدرس ${ar(l.n)} • صفحات الكتاب ${ar(l.bookPages[0])}–${ar(l.bookPages[1])} • ${ar(l.panels.length)} لوحات</small><span class="row">${st.done?'<span class="pill g">مكتمل</span>':st.visited?'<span class="pill y">بدأت المذاكرة</span>':'<span class="pill">لم يبدأ</span>'}</span></a>`;}).join('')}
-   <a class="tile" href="#bookpages-u${u.n}" style="--c:var(--royal)"><span class="ic">${icon('pages')}</span><h3>${esc(u.extra.title)}</h3><small>صفحات الكتاب الأصلية ${ar(u.extra.pages[0])}–${ar(u.extra.pages[1])}</small><span class="row"><span class="pill">من الكتاب</span></span></a></div></section>`).join('')}
+   ${testTile(window.UNIT_TESTS.find(t=>t.unit===u.n))}</div></section>`).join('')}
   <section class="unit"><div class="grid"><a class="tile wide" href="#bookpages-review" style="--c:var(--royal)"><span class="ic">${icon('pages')}</span><h3>${esc(B.review.title)}</h3><small>صفحات الكتاب الأصلية ${ar(B.review.pages[0])}–${ar(B.review.pages[1])}</small></a></div></section>`;
 }
 
-/* ---------- original book pages viewer (unit assessments + general review) ---------- */
-function pagesView(v,m){
-  const key=m[1];const ex=key==='review'?B.review:(B.units.find(u=>'u'+u.n===key)||{}).extra;if(!ex)return App.go('book');
+/* ---------- original book pages viewer (general review) ---------- */
+function pagesView(v){
+  const ex=B.review;
   const list=range(ex.pages[0],ex.pages[1]).map(scan);
   v.innerHTML=`<nav class="crumbs"><a href="#home">الرئيسية</a> ‹ <a href="#book">ذاكر من كتاب المدرسة</a> ‹ <span>${esc(ex.title)}</span></nav>
   <div class="lesson-bar"><h1>${esc(ex.title)}</h1><a class="btn sm ghost" href="#book">${icon('next')} رجوع للدروس</a></div>
@@ -138,5 +139,6 @@ function lesson(v,m){
 }
 App.route(/^book$/,hub);
 App.route(/^lesson-([a-z0-9]+)$/,lesson);
-App.route(/^bookpages-(u[123]|review)$/,pagesView);
+App.route(/^bookpages-review$/,pagesView);
+App.route(/^bookpages-u([123])$/,(v,m)=>location.replace('#sheet-a'+m[1]+'-ut')); // old links and saved «resume» points
 })();

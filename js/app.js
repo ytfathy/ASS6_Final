@@ -2,8 +2,8 @@
 (function(){
 'use strict';
 const {esc,ar,icon,state,$}=App;
-const NAV=[['home','الرئيسية','home'],['book','كتاب المدرسة','book'],['mcq','بنك الأسئلة','quiz'],['assess','كتاب التقييمات','clip'],['exam','منشئ الامتحان','scroll'],['profile','إنجازاتي','trophy']];
-const sectionOf=h=>/^(lesson|book)/.test(h)?'book':/^(mcq|quiz)/.test(h)?'mcq':/^(assess|sheet)/.test(h)?'assess':h==='home'?'home':h==='profile'?'profile':/^exam/.test(h)?'exam':'';
+const NAV=[['home','الرئيسية','home'],['book','كتاب المدرسة','book'],['mcq','بنك الأسئلة','quiz'],['assess','كتاب التقييمات','clip'],['exam','أنشئ امتحان','scroll'],['profile','إنجازاتي','trophy']];
+const sectionOf=h=>/^(lesson|book|sheet-a\d-ut)/.test(h)?'book':/^(mcq|quiz)/.test(h)?'mcq':/^(assess|sheet)/.test(h)?'assess':h==='home'?'home':h==='profile'?'profile':/^exam/.test(h)?'exam':'';
 App.nav=h=>{const s=sectionOf(h);
   $('#top').innerHTML=`<div class="wrap"><a class="brand" href="#home" aria-label="الصفحة الرئيسية"><img src="assets/logo-192.png" alt="شعار International Education Egypt" width="52" height="52"><span><b>الدراسات الاجتماعية</b><small>International Education Egypt • الصف السادس الابتدائي</small></span></a>
    ${App.game.hudHTML()}
@@ -25,7 +25,7 @@ function home(v){
   const b=App.progress.book(),m=App.progress.mcq(),a=App.progress.assess();
   const door=(href,cls,num,art,title,desc,pct,meter)=>`<a class="door ${cls}" href="#${href}"><div class="art"><span class="num">${num}</span>${fixArt(art)}</div><div class="txt"><h2>${title}</h2><p>${desc}</p></div><div class="meter"><span class="bar"><i style="width:${pct}%"></i></span><span>${meter}</span></div></a>`;
   v.innerHTML=`${App.welcomeHTML()}<section class="hero"><div><div class="tags"><span class="pill y">الصف السادس الابتدائي</span><span class="pill">الفصل الدراسي الأول</span></div>
-    <h1>الدراسات الاجتماعية<br><em>العالم العربي… وطن يجمعنا</em></h1><p>أهلًا بك يا بطل! اختر محطتك وابدأ رحلتك: ذاكر الدرس، ثم اختبر نفسك، ثم حُلَّ تقييماتك.</p></div>
+    <h1>الدراسات الاجتماعية<br><em>العالم العربي… وطن يجمعنا</em></h1><p>أهلًا بك يا بطل! اختر محطتك وابدأ رحلتك: ذاكر الدرس، ثم اختبر نفسك، ثم حُلَّ تقييماتك.</p><a class="btn big gold exgo" href="#exam">${icon('scroll')} أنشئ امتحان</a></div>
     <div class="hero-art" aria-hidden="true"><div class="orbit"><i></i></div><div class="orbit b"><i></i></div><img src="assets/logo-512.png" alt=""></div></section>
    <section class="doors" aria-label="أقسام التطبيق">
     ${door('book','','١',ART.book,'ذاكر من كتاب المدرسة','إنفوجرافيك تفاعلي يشرح كل درس من كتاب الطالب بالخرائط والخطوط الزمنية.',b.pct,`${ar(b.done)} / ${ar(b.total)} درسًا`)}
