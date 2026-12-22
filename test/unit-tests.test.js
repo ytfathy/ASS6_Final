@@ -105,3 +105,20 @@ test('a timed exam is submitted at its end time, never before and never when unt
   assert.equal(late.submitted, late.started + 600000);
   assert.equal(early.submitted, null);
 });
+
+/* ---------- «مراجعة خرائط» ---------- */
+test('map review: every blank of the sheets is there, accepts its answers and rejects the other answers of its map', () => {
+  const maps = plain(window.MAP_REVIEW), last = m => m.items.filter(i => i.id).length;
+  assert.deepEqual(maps.map(last), [10, 12, 12, 17, 3, 16, 10, 8]);
+  assert.equal(new Set(maps.flatMap(m => m.items).filter(i => i.id).map(i => i.id)).size, 88);
+  for (const m of maps) {
+    assert.ok(existsSync(new URL('../' + m.img, import.meta.url)), m.img);
+    const blanks = m.items.filter(i => i.k === 'c');
+    for (const it of blanks) {
+      assert.equal(it.text.split('___').length, 2, it.id);
+      for (const x of it.a.b[0]) assert.equal(App.assessGrade(it, [x]), 'ok', it.id + ' ' + x);
+      for (const o of blanks) if (o.a.b[0][0] !== it.a.b[0][0]) assert.equal(App.assessGrade(it, [o.a.b[0][0]]), 'no', it.id + ' accepts ' + o.a.b[0][0]);
+    }
+  }
+  assert.equal(from(/^مراجعة خرائط$/).length, 88);
+});

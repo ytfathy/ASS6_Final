@@ -1,6 +1,6 @@
 /* Section 4 — «أنشئ امتحان»: the student picks lessons, number of questions, time and mode (practice = instant correction,
    test = corrected after submitting). Questions come from every source in the app: the MCQ bank, the Assessment Book, the
-   Student Book (drills, unit assessments, general review) and the November review. Grading and answer controls are shared with
+   Student Book (drills, unit assessments, general review), the map revision sheets and the November review. Grading and answer controls are shared with
    js/assess.js. Exams can be printed (blank paper or answer key) and are kept in the student's account (/api/exams) plus on
    this device. */
 (function(){
@@ -37,6 +37,8 @@ window.SURPRISE.forEach(u=>{const tid={1:'u2l1',2:'u1l4',3:'u2l2'}[u.n],src='م�
   else if(q.k==='tf')add(tid,{id:q.id,k:'tf',nofix:1,text:q.t,a:{v:q.a?'t':'f',fix:[]},ex:q.ex},src);
   else if(q.k==='match')q.pairs.forEach((p,i)=>add(tid,{id:q.id+'-'+i,k:'m',pre:q.t,text:p[0],opts:q.pairs.map(x=>x[1]),a:i},src));
   else{const show=q.items.map((_,i)=>i).sort((a,b)=>(b%2-a%2)||a-b);add(tid,{id:q.id,k:'o',text:q.t,opts:show.map(i=>q.items[i]),a:q.items.map((_,i)=>show.indexOf(i)),ex:q.ex},src);}});});
+/* map revision sheets: every blank is a question of its own, shown with its map; the number refers to the map */
+window.MAP_REVIEW.forEach(m=>m.items.forEach(it=>{if(it.id)add(m.topic,it.k==='tf'?Object.assign({},it):Object.assign({},it,{img:m.img,text:`رقم (${it.n}) على الخريطة: ${it.text}`}),'مراجعة خرائط');}));
 /* the same question often appears in several books: an exam gets it once */
 const same=q=>kind(q)+key(q.pre||'')+'|'+key(q.text)+'|'+(q.img||'')+(q.text.match(/\d|[٠-٩]/g)||'');
 const lists=(tids,k)=>{const seen=new Set();return tids.map(t=>POOL[t].filter(q=>kind(q)===k&&!seen.has(same(q))&&seen.add(same(q))));};

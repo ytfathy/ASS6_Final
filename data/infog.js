@@ -1,5 +1,5 @@
 /* Lesson summaries for «ملخصات الدروس»: the most important points of each Student-Book lesson, written short.
-   img = illustrated infographic picture (optional) • tag = one-line idea of the lesson • nums = [big value, label] • pts = [icon, heading, [short points]] • key = the takeaway */
+   img = illustrated infographic picture (optional) • more = [[picture, title]] extra infographics, also shown on the lesson page • tag = one-line idea of the lesson • nums = [big value, label] • pts = [icon, heading, [short points]] • key = the takeaway */
 window.INFOG={
 u1l1:{tag:'وطن واحد يجمعه لغة وعادات وتاريخ مشترك',
  nums:[['٢٢','دولة عربية'],['٢','قارتان: إفريقيا وآسيا'],['١٣ مليون','كم² المساحة تقريبًا'],['٧٢٪','مساحة الجناح الإفريقي']],
@@ -64,7 +64,7 @@ u2l3:{img:'assets/info/u2l3.webp',tag:'أربعة خلفاء ساروا على �
   ['shield','علي بن أبي طالب',['أول فدائي في الإسلام','نقل الخلافة إلى الكوفة','تنظيم الشرطة']],
   ['hands','قيم من الخلفاء',['الشورى والتعاون','العدل أساس القوة','التواضع من صفات القادة']]],
  key:'الصدق والأمانة، والعدل أساس كل شيء'},
-u2l4:{img:'assets/info/u2l4.webp',tag:'اتسعت الفتوحات وازدهرت العلوم والعمارة',
+u2l4:{img:'assets/info/u2l4.webp',more:[['assets/info/u2l4-umayyad.webp','الدولة الأموية'],['assets/info/u2l4-caliphs.webp','خلفاء بني أمية الأربعة'],['assets/info/u2l4-abbasid.webp','الدولة العباسية']],tag:'اتسعت الفتوحات وازدهرت العلوم والعمارة',
  nums:[['٤١–١٣٢ هـ','الدولة الأموية'],['١٣٢–٦٥٦ هـ','الدولة العباسية'],['٦٥٦ هـ','السقوط على يد المغول']],
  pts:[['city','معاوية بن أبي سفيان',['دمشق عاصمة الأمويين','مدينة القيروان وديوان الخاتم']],
   ['coin','عبد الملك بن مروان',['أول عملة إسلامية','نقط المصحف وتعريب الدواوين','قبة الصخرة']],

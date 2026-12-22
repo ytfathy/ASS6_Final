@@ -25,7 +25,7 @@ function home(v){
   const b=App.progress.book(),m=App.progress.mcq(),a=App.progress.assess();
   const door=(href,cls,num,art,title,desc,pct,meter)=>`<a class="door ${cls}" href="#${href}"><div class="art"><span class="num">${num}</span>${fixArt(art)}</div><div class="txt"><h2>${title}</h2><p>${desc}</p></div><div class="meter"><span class="bar"><i style="width:${pct}%"></i></span><span>${meter}</span></div></a>`;
   v.innerHTML=`${App.welcomeHTML()}<section class="hero"><div><div class="tags"><span class="pill y">الصف السادس الابتدائي</span><span class="pill">الفصل الدراسي الأول</span></div>
-    <h1>الدراسات الاجتماعية<br><em>العالم العربي… وطن يجمعنا</em></h1><p>أهلًا بك يا بطل! اختر محطتك وابدأ رحلتك: ذاكر الدرس، ثم اختبر نفسك، ثم حُلَّ تقييماتك.</p><a class="btn big gold exgo" href="#exam">${icon('scroll')} أنشئ امتحان</a></div>
+    <h1>الدراسات الاجتماعية<br><em>العالم العربي… وطن يجمعنا</em></h1><p>أهلًا بك يا بطل! اختر محطتك وابدأ رحلتك: ذاكر الدرس، ثم اختبر نفسك، ثم حُلَّ تقييماتك.</p><a class="btn big gold exgo" href="#exam">${icon('scroll')} أنشئ امتحان</a> <a class="btn big teal exgo" href="#maps">${icon('globe')} مراجعة خرائط</a></div>
     <div class="hero-art" aria-hidden="true"><div class="orbit"><i></i></div><div class="orbit b"><i></i></div><img src="assets/logo-512.png" alt=""></div></section>
    <section class="doors" aria-label="أقسام التطبيق">
     ${door('book','','١',ART.book,'ذاكر من كتاب المدرسة','إنفوجرافيك تفاعلي يشرح كل درس من كتاب الطالب بالخرائط والخطوط الزمنية.',b.pct,`${ar(b.done)} / ${ar(b.total)} درسًا`)}

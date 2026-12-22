@@ -38,7 +38,7 @@ function grade(it,val,marks){
    case'w':{const st=toks(val);const g=K.p.filter(p=>hit(p,st)).length;return tri(g,K.n);}
    case'c':case'map':{const B=it.k==='c'?K.b:K,free=it.k==='c'&&K.f,used=[],seen=[];let g=0;
      B.forEach((alts,i)=>{const v=it.k==='c'?(val[i]||''):(val[i]||'');const st=toks(v);let ok=false;
-       if(free){const w=st.join(' ');if(seen.includes(w)){marks[i]=false;return;}seen.push(w);const j=B.findIndex((al,j)=>!used.includes(j)&&hit(al,st,true));if(j>=0){used.push(j);ok=true;}}else ok=hit(alts,st,true);
+       if(free){const w=st.join(' ');if(seen.includes(w)){marks[i]=false;return;}seen.push(w);const j=B.findIndex((al,j)=>!used.includes(j)&&hit(al,st,true));if(j>=0){used.push(j);ok=true;}}else ok=K.x?alts.some(k=>toks(k).join()===st.join()):hit(alts,st,true); // x: exact words («العرب» is not «العربي»)
        marks[i]=ok;if(ok)g++;});return tri(g,B.length);}
    case'pin':{let g=0;K.forEach((x,i)=>{if(marks[i]=!!val[i]&&inside(val[i],x.area))g++;});return tri(g,K.length);}
    case't':{let g=0,n=0;
