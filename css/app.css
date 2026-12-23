@@ -85,7 +85,7 @@ main:focus{outline:0}
   box-shadow:0 12px 0 var(--d),0 30px 40px rgba(0,0,0,.35);transition:transform .2s cubic-bezier(.3,1.4,.5,1),box-shadow .2s;overflow:hidden;transform-style:preserve-3d}
 .door:hover{transform:translateY(-8px) rotate3d(1,-.6,0,5deg);box-shadow:0 20px 0 var(--d),0 40px 50px rgba(0,0,0,.4)}
 .door:active{transform:translateY(6px);box-shadow:0 4px 0 var(--d)}
-.door.r{--c:var(--royal);--d:#123a8f}.door.y{--c:var(--gold);--d:#b8860b}.door.o{--c:var(--orange);--d:#c25e00}.door.p{--c:var(--purple);--d:#4b2aa3}.door.g{--c:#17a568;--d:#0e7a4b}.door.k{--c:#e0457b;--d:#a82a58}
+.door.r{--c:var(--royal);--d:#123a8f}.door.y{--c:var(--gold);--d:#b8860b}.door.o{--c:var(--orange);--d:#c25e00}.door.p{--c:var(--purple);--d:#4b2aa3}.door.g{--c:#17a568;--d:#0e7a4b}.door.k{--c:#e0457b;--d:#a82a58}.door.n{--c:#4a68b8;--d:#1f3573}
 .door .art{height:170px;background:var(--c);position:relative;display:grid;place-items:center;overflow:hidden}
 .door .art svg{width:150px;height:150px;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
 .door:hover .art svg{transform:scale(1.12) rotate(-4deg)}
@@ -646,3 +646,5 @@ main:focus{outline:0}
 .mr .q input.inl{width:240px;margin:2px 4px;padding:2px 10px;border-style:dashed;border-color:var(--purple);scroll-margin:calc(38vh + 120px) 0 110px} /* the focused blank stays clear of the sticky map and footer */
 @media(max-width:640px){.mr .paper-foot{position:static}}
 .mrt img{width:100%;border-radius:12px;aspect-ratio:1.85;object-fit:cover}
+.nvid{margin-bottom:22px}.nch{margin-bottom:16px}.nch .sec{border:0;font-family:inherit;color:var(--ink);cursor:pointer;text-align:start}
+.nch>.sec{width:100%;font-size:1.05rem;padding:10px 16px;margin-bottom:12px}.nch>.sec svg{width:20px;height:20px;flex:none;color:#4a68b8}.nch>.sec small{margin-inline-start:auto}
