@@ -82,6 +82,7 @@ function lesson(v,m){
   function draw(){
     const P=L.panels[pi];st.panel=pi;st.seen[pi]=true;App.save();App.markResume('lesson-'+L.id,L.title+' — '+P.title,'book');App.game.lessonPanels(L,st);
     const z=state.prefs.zoom||1;
+    const lf=v.querySelector('.lfull'),lfOpen=!!lf&&lf.open;
     v.innerHTML=`<nav class="crumbs"><a href="#home">الرئيسية</a> ‹ <a href="#book">ذاكر من كتاب المدرسة</a> ‹ <span>الوحدة ${ar(L.unit)} – الدرس ${ar(L.n)}</span></nav>
     <div class="lesson-bar"><h1>${esc(L.title)}</h1>
       <button class="icon-btn" data-a="zout" aria-label="تصغير الخط" title="تصغير">${icon('minus')}</button><button class="icon-btn" data-a="zin" aria-label="تكبير الخط" title="تكبير">${icon('plus')}</button>
@@ -89,11 +90,13 @@ function lesson(v,m){
       <button class="icon-btn${mode==='scan'?' on':''}" data-a="scan" aria-label="صفحات الكتاب الأصلية" title="صفحات الكتاب الأصلية">${icon('pages')}</button>
       <button class="icon-btn" data-a="read" aria-label="اقرأ اللوحة بصوت مسموع" title="اقرأ بصوت مسموع">${icon('speaker')}</button>
       <button class="icon-btn" data-a="full" aria-label="ملء الشاشة" title="ملء الشاشة">${icon('full')}</button></div>
+    <details class="lfull"${lfOpen?' open':''}><summary>${icon('scroll')}<span><b>إنفوجرافيك الدرس الكامل</b><small>كل معلومات الدرس بالتفصيل في ورقة واحدة</small></span>${icon('chev')}</summary>
+     <div class="ig-acts"><button class="btn sm teal" data-rd=".lf">${icon('speaker')} استمع للإنفوجرافيك</button><button class="btn sm gold" data-a="lfpng">${icon('full')} حفظ كصورة</button></div>${App.lessonSheet.html(L)}</details>
     <details class="objectives"><summary>أهداف الدرس</summary><ul>${li(L.objectives)}</ul></details>
     ${VIDEO.includes(L.id)?`<details class="objectives lvid" open><summary>🎬 فيديو ملخص الدرس</summary><video controls preload="none" playsinline poster="assets/video/${L.id}.jpg" src="assets/video/${L.id}.mp4">متصفحك لا يدعم تشغيل الفيديو.</video></details>`:''}
     ${VIDEO2[L.id]?`<details class="objectives lvid"><summary>${VIDEO2[L.id]}</summary><video controls preload="none" playsinline poster="assets/video/${L.id}-story.jpg" src="assets/video/${L.id}-story.mp4">متصفحك لا يدعم تشغيل الفيديو.</video></details>`:''}
     ${SLIDES[L.id]?`<details class="objectives lslides"><summary>📑 شرائح الدرس (${ar(SLIDES[L.id])} شرائح)</summary><div class="slgrid">${Array.from({length:SLIDES[L.id]},(_,i)=>`<figure data-sl="${i}" tabindex="0" role="button" aria-label="الشريحة ${ar(i+1)}"><img loading="lazy" src="assets/slides/${L.id}-${i+1}.webp" alt="الشريحة ${ar(i+1)}"></figure>`).join('')}</div></details>`:''}
-    ${window.INFOG[L.id].more?`<details class="objectives lslides" open><summary>🖼️ إنفوجرافيك الدرس (${ar(window.INFOG[L.id].more.length)})</summary><div class="slgrid">${window.INFOG[L.id].more.map(([src,cap])=>`<figure data-zoom="${src}" data-cap="${esc(cap)}" tabindex="0" role="button" aria-label="تكبير إنفوجرافيك: ${esc(cap)}"><img loading="lazy" src="${src}" alt="إنفوجرافيك: ${esc(cap)}"></figure>`).join('')}</div></details>`:''}
+    ${window.INFOG[L.id].more?`<details class="objectives lslides" open><summary>🖼️ إنفوجرافيك الدرس (${ar(window.INFOG[L.id].more.length)})</summary><div class="slgrid">${window.INFOG[L.id].more.map(([src,cap])=>`<div><figure data-zoom="${src}" data-cap="${esc(cap)}" tabindex="0" role="button" aria-label="تكبير إنفوجرافيك: ${esc(cap)}"><img loading="lazy" src="${src}" alt="إنفوجرافيك: ${esc(cap)}"></figure><button class="btn sm teal" data-rd="${src}" data-cap="${esc(cap)}">${icon('speaker')} استمع</button></div>`).join('')}</div></details>`:''}
     <div class="steps" role="tablist">${L.panels.map((p,i)=>`<button role="tab" aria-selected="${i===pi}" class="${i===pi?'on':st.seen[i]?'seen':''}" data-p="${i}"><i>${st.seen[i]&&i!==pi?'✓':ar(i+1)}</i>${esc(p.title)}</button>`).join('')}</div>
     <article class="sheet${full?' full':''}" style="--z:${z}" id="sheet">
       <div class="phead"><h2>${esc(P.title)}</h2><span class="src">المصدر: كتاب الطالب – ${P.src.length>1?'الصفحات':'صفحة'} ${P.src.map(ar).join('، ')}</span>${full?`<button class="btn sm gold" data-a="full">${icon('close')} خروج من ملء الشاشة</button>`:''}</div>
@@ -126,6 +129,7 @@ function lesson(v,m){
     const sc=t.closest('[data-scan]');if(sc){const b=L.panels[pi].blocks.find(x=>x.t==='pages');App.lightbox(b.pages.map(scan),+sc.dataset.scan);return;}
     const ss=t.closest('[data-src]');if(ss){App.lightbox(L.panels[pi].src.map(scan),+ss.dataset.src);return;}
     const a=t.closest('[data-a]');if(!a)return;const act=a.dataset.a;
+    if(act==='lfpng'){a.disabled=true;App.lessonSheet.png(L).finally(()=>{a.disabled=false;});return;}
     if(act==='zin'||act==='zout'){let k=zooms.indexOf(state.prefs.zoom||1);if(k<0)k=1;k=Math.max(0,Math.min(zooms.length-1,k+(act==='zin'?1:-1)));state.prefs.zoom=zooms[k];App.save();v.querySelector('#sheet').style.setProperty('--z',zooms[k]);App.toast('حجم العرض: '+ar(Math.round(zooms[k]*100))+'٪');}
     else if(act==='text'){mode=mode==='text'?'info':'text';draw();}
     else if(act==='scan'){mode=mode==='scan'?'info':'scan';draw();}

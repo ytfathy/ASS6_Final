@@ -7,7 +7,7 @@ let voice=null,queue=[],cur=null,playing=false,paused=false,token=0;
 function pickVoice(){if(!synth)return;const v=synth.getVoices()||[];voice=v.find(x=>/^ar/i.test(x.lang)&&x.localService)||v.find(x=>/^ar/i.test(x.lang))||null;}
 if(synth){pickVoice();try{synth.addEventListener('voiceschanged',pickVoice);}catch(e){}}
 const dock=()=>document.getElementById('tts');
-function clean(t){return t.replace(/ﷺ/g,' صلى الله عليه وسلم ').replace(/…+|_{2,}|\.{3,}/g,' ').replace(/[•◄←«»"()]/g,' ').replace(/\s+/g,' ').trim();}
+function clean(t){return t.replace(/ﷺ/g,' صلى الله عليه وسلم ').replace(/([0-9٠-٩])\s*[–-]\s*(?=[0-9٠-٩])/g,'$1 إلى ').replace(/هـ(?![ء-ي])/g,'هجرية').replace(/…+|_{2,}|\.{3,}/g,' ').replace(/[•◄←«»"()]/g,' ').replace(/\s+/g,' ').trim();}
 function chunks(t){const out=[];clean(t).split(/(?<=[.؟!؛:،\n])\s+/).forEach(s=>{while(s.length>180){let k=s.lastIndexOf(' ',180);if(k<60)k=180;out.push(s.slice(0,k));s=s.slice(k);}if(s.trim())out.push(s.trim());});return out;}
 function mark(el,on){document.querySelectorAll('.saying').forEach(x=>x.classList.remove('saying'));if(el&&on){el.classList.add('saying');try{el.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}}}
 function ui(label){const d=dock();if(!playing){d.hidden=true;return;}
@@ -30,5 +30,15 @@ function speak(parts,label){
 function toggle(){if(!playing)return;if(paused){synth.resume();paused=false;}else{synth.pause();paused=true;}ui();}
 document.addEventListener('click',e=>{const b=e.target.closest('#tts [data-t]');if(!b)return;if(b.dataset.t==='stop')stop();else toggle();});
 window.addEventListener('pagehide',stop);
+/* «استمع» buttons of the infographics. data-rd: "#css" = that whole infographic, "sec" = the section around the button,
+   an image path = the text written inside that picture (window.INFOG_READ) */
+const UNITS='.lf header h2,.lf section>*,.ig-head h1,.ig-head p,.ig-nums>div,.ig-tile,.ig-key';
+const lines=el=>el.innerText.split(/[\n\t]+/).map(s=>s.trim()).filter(Boolean).map(s=>/[.؟!:،؛]$/.test(s)?s:s+'.').join(' ');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rd]');if(!b)return;const k=b.dataset.rd,pic=window.INFOG_READ[k];
+  if(pic)return speak(pic.map(text=>({el:b.previousElementSibling,text})),b.dataset.cap);
+  const root=k==='sec'?b.closest('section'):document.querySelector(k);
+  const els=root.matches(UNITS)?[root]:[...root.querySelectorAll(UNITS)];
+  speak(els.map(el=>({el,text:lines(el)})),root.querySelector('h2,h3').innerText.replace(/\s+/g,' '));});
+App.sayBtn=()=>`<button class="say-sec" data-rd="sec" aria-label="استمع لهذا الجزء" title="استمع لهذا الجزء">${App.icon('speaker')}</button>`;
 App.tts={speak,stop,toggle,supported:()=>!!synth,hasArabic:()=>!!voice};
 })();

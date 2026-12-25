@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { existsSync, readFileSync } from 'node:fs';
 
-const App = { esc: String, ar: String, icon: () => '', state: { assess: {}, exams: [] }, route() {}, shuffle: a => a.slice(), order: n => [...Array(n).keys()] };
+const App = { esc: String, $$: () => [], ar: String, icon: () => '', state: { assess: {}, exams: [] }, route() {}, shuffle: a => a.slice(), sayBtn: () => '', order: n => [...Array(n).keys()] };
 const window = { App };
 const ctx = vm.createContext({ window, App });
 // same files, in the same order, as the page loads them
@@ -121,4 +121,22 @@ test('map review: every blank of the sheets is there, accepts its answers and re
     }
   }
   assert.equal(from(/^مراجعة خرائط$/).length, 88);
+});
+
+/* ---------- «إنفوجرافيك الدرس الكامل» ---------- */
+test('the one-page infographic of every lesson holds every piece of lesson text and existing maps', () => {
+  vm.runInContext(readFileSync(new URL('../js/sheet.js', import.meta.url), 'utf8'), ctx);
+  const texts = x => typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.entries(x).filter(([k]) => !['t', 'icon', 'img', 'src'].includes(k)).flatMap(([, v]) => texts(v)) : [];
+  for (const L of window.BOOK.lessons) {
+    const out = App.lessonSheet.html(L).replace(/<br>/g, '\n');
+    const blocks = plain(L.panels).flatMap(p => p.blocks).filter(b => b.t !== 'ask' && b.t !== 'pages');
+    assert.ok(blocks.length > 5, L.id);
+    for (const s of blocks.flatMap(texts)) assert.ok(out.includes(s), L.id + ' misses: ' + s);
+    for (const b of blocks.filter(b => b.t === 'map')) assert.ok(existsSync(new URL('../' + b.img, import.meta.url)), b.img);
+  }
+});
+
+test('every infographic picture has a text for its listen button', () => {
+  const pics = Object.values(plain(window.INFOG)).flatMap(d => [d.img, ...(d.more || []).map(m => m[0])]).filter(Boolean);
+  assert.deepEqual(pics.sort(), Object.keys(window.INFOG_READ).sort());
 });

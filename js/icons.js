@@ -36,7 +36,9 @@ const P={
  flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>', wind:'<path d="M3 9h10a3 3 0 10-3-3M3 14h15a3 3 0 11-3 3M3 12h6"/>',
  market:'<path d="M4 10l1-5h14l1 5a2.700 2.700 0 01-5.300 0 2.700 2.700 0 01-5.400 0A2.700 2.700 0 014 10z"/><path d="M5 12v9h14v-9M10 21v-5h4v5"/>', truck:'<path d="M2 6h12v10H2zM14 9h4l4 4v3h-8z"/><circle cx="6.500" cy="18" r="2"/><circle cx="17.500" cy="18" r="2"/>',
  sprout:'<path d="M12 22v-9"/><path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6zM12 11c0-4 3-6 7-6 0 4-3 6-7 6z"/>', ball:'<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.500 5h-5L8 10z"/><path d="M12 3v4M3.500 9.500L8 10M20.500 9.500L16 10M6.500 19l3-4M17.500 19l-3-4"/>',
- chev:'<path d="M6 9l6 6 6-6"/>', chart:'<path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-8"/>', trash:'<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>', eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
+ chev:'<path d="M6 9l6 6 6-6"/>', chart:'<path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-8"/>', trash:'<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>', eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ anchor:'<circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 11h8M4 13c0 5 4 8 8 8s8-3 8-8"/>', pick:'<path d="M4 9c4-6 12-6 16 0M12 5v16"/>',
+ plateau:'<path d="M2 19h20M4 19l3-10h10l3 10M7 9h10"/>', valley:'<path d="M2 5l5 4 5 10 5-10 5-4"/>', river:'<path d="M9 3c-5 5 6 6 1 11-3 3-3 5-2 7M15 3c-5 5 6 6 1 11-3 3-3 5-2 7"/>'
 };
 const ALIAS={soil:'sprout',cane:'wheat',cotton:'sprout',buffalo:'cow',coal:'factory',compass:'globe'};
 App.icon=n=>{const p=P[n]||P[ALIAS[n]]||P.star;return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p.replace(/(\d)\.(\d)00\b/g,'$1.$2')+'</svg>';};
